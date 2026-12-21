@@ -10,50 +10,47 @@ const { lang } = Astro.props;
 const i = t(lang);
 ---
 
-<footer class="site-footer">
-  <div class="section-shell">
-    <div class="site-footer__primary">
-      <div class="site-footer__brand">
-        <div class="site-wordmark">
-          <span>Oxide</span><span class="site-wordmark__signal">Term</span>
-        </div>
-        <p>{i.hero.tagline}</p>
-      </div>
+<footer class="ox-footer">
+  <div class="ox-frame">
+    <div class="ox-footer__inner">
+      <div class="ox-footer__top">
+        <a href={langPath(lang)} class="ox-brand">
+          <span class="ox-brand__mark" aria-hidden="true">
+            <svg width="15" height="19" viewBox="176 150 160 212" fill="currentColor">
+              <path d="M179 187.5L212 154H298.5L303.2 158.7L275.3 196.2H235L222.2 209V220.6L179 195.8Z" />
+              <path d="M312.5 168L332 187.5V306.5L288.8 281.5V209L283.2 203.2Z" />
+              <path d="M332 317.8V325.5L299 359H215.2L243.5 316.2H276.4L288.8 303.8V293Z" />
+              <path d="M179 207L222.2 231.8V304L233 314.8L204.2 350.5L179 325.3Z" />
+            </svg>
+          </span>
+          <span>OxideTerm</span>
+        </a>
 
-      <div class="site-footer__group">
-        <h4>{i.footer.links}</h4>
-        <nav class="site-footer__links">
-          <a href="https://github.com/AnalyseDeCircuit/oxideterm">{i.footer.source}</a>
+        <nav class="ox-footer__links">
           <a href={docsPath(lang)}>{i.footer.docs}</a>
+          <a href={`${docsPath(lang)}faq/`}>FAQ</a>
+          <a href="https://github.com/AnalyseDeCircuit/oxideterm">{i.footer.source}</a>
           <a href="https://github.com/AnalyseDeCircuit/oxideterm/releases">{i.footer.releases}</a>
           <a href={legalPath(lang)}>{i.footer.compliance}</a>
+          <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>
         </nav>
       </div>
 
-      <div class="site-footer__legal">
-        <h4>{i.footer.legal}</h4>
-        <p>{i.footer.license}</p>
-        <a href="https://www.gnu.org/licenses/gpl-3.0.html">{i.footer.license_link}</a>
-      </div>
-    </div>
-
-    <div class="site-footer__group site-footer__group--languages">
-      <h4>{i.footer.language}</h4>
-      <nav class="site-footer__languages">
+      <nav class="ox-footer__langs" aria-label={i.footer.language}>
         {languages.map((language) => (
           <a
             href={langPath(language.key)}
-            class:list={[language.key === lang && "site-footer__language--active"]}
+            class:list={[language.key === lang && "is-active"]}
           >
             {language.label}
           </a>
         ))}
       </nav>
-    </div>
 
-    <div class="site-footer__meta">
-      <span>© {new Date().getFullYear()} OxideTerm</span>
-      <span>{i.footer.built_with}</span>
+      <div class="ox-footer__meta">
+        <span>© {new Date().getFullYear()} OxideTerm</span>
+        <span>{i.footer.built_with}</span>
+      </div>
     </div>
   </div>
 </footer>

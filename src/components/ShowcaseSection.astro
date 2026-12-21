@@ -1,0 +1,329 @@
+---
+import type { LangKey } from "@/i18n";
+import { t } from "@/i18n";
+
+interface Props {
+  lang: LangKey;
+}
+
+const { lang } = Astro.props;
+const i = t(lang);
+const s = i.showcase;
+const w = i.workbench;
+
+const features = [
+  {
+    id: "workspace",
+    num: "01",
+    title: s.feat_01_title,
+    desc: w.workspace_caption,
+    points: w.workspace_points,
+    src: "/images/screenshots/workspace.png",
+  },
+  {
+    id: "sftp",
+    num: "02",
+    title: s.feat_02_title,
+    desc: s.sftp_desc,
+    points: s.feat_02_points,
+    src: "/images/screenshots/sftp.png",
+  },
+  {
+    id: "ide",
+    num: "03",
+    title: s.feat_03_title,
+    desc: w.ide_caption,
+    points: w.ide_points,
+    src: "/images/screenshots/ide.png",
+  },
+  {
+    id: "forwarding",
+    num: "04",
+    title: s.feat_04_title,
+    desc: w.forwarding_caption,
+    points: w.forwarding_points,
+    src: "/images/screenshots/forwarding.png",
+  },
+  {
+    id: "ai",
+    num: "05",
+    title: s.feat_05_title,
+    desc: w.ai_caption,
+    points: w.ai_points,
+    src: "/images/screenshots/ai.gif",
+  },
+];
+
+const importers = [
+  { name: "~/.ssh/config", key: true },
+  { name: "Termius" },
+  { name: "FinalShell" },
+  { name: "Xshell" },
+  { name: "SecureCRT" },
+  { name: "MobaXterm" },
+  { name: "WindTerm" },
+  { name: "Tabby" },
+  { name: "Electerm" },
+  { name: "XTerminal" },
+  { name: "PuTTY" },
+  { name: "SuperPuTTY" },
+  { name: "WinSCP" },
+  { name: "FileZilla" },
+  { name: "mRemoteNG" },
+  { name: "RDM" },
+  { name: "Royal TS" },
+  { name: "Cyberduck" },
+  { name: "Transmit" },
+  { name: "ZOC" },
+  { name: "CSV" },
+  { name: "XML" },
+  { name: ".oxide", key: true },
+  { name: "AI Smart Import", key: true },
+];
+---
+
+<!-- Page 2: Sticky 01–05 Interactive Feature Showcase (Full-bleed warm tint surface) -->
+<section id="features" data-ox-page="features" class="ox-band ox-band--tint ox-sticky-section">
+  <div class="ox-sticky-track" id="ox-sticky-track">
+    <div class="ox-sticky-viewport">
+      <div class="ox-frame">
+        <div class="ox-sticky-grid">
+          <div class="ox-sticky-col">
+            <div class="ox-sticky-list" role="tablist" aria-orientation="vertical">
+              {features.map((feat, idx) => (
+                <div
+                  class:list={["ox-sticky-item", idx === 0 && "is-active"]}
+                  data-sticky-item={idx}
+                >
+                  <span class="ox-sticky-progress" aria-hidden="true" />
+                  <button
+                    type="button"
+                    role="tab"
+                    class="ox-sticky-trigger"
+                    aria-selected={idx === 0 ? "true" : "false"}
+                    data-sticky-trigger={idx}
+                  >
+                    <span class="ox-sticky-num">{feat.num}</span>
+                    <span class="ox-sticky-title">{feat.title}</span>
+                  </button>
+
+                  <div class="ox-sticky-body">
+                    <p class="ox-sticky-desc">{feat.desc}</p>
+                    <ul class="ox-sticky-points">
+                      {feat.points.map((pt) => (
+                        <li><span>{pt}</span></li>
+                      ))}
+                    </ul>
+                    <div class="ox-sticky-mobile-shot">
+                      <img src={feat.src} alt={feat.title} loading={idx === 0 ? "eager" : "lazy"} />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="ox-sticky-foot" aria-hidden="true">
+              <span class="ox-sticky-counter" id="ox-sticky-counter">01 / 05</span>
+              <div class="ox-sticky-pips">
+                {features.map((_, idx) => (
+                  <span class:list={["ox-sticky-pip", idx === 0 && "is-active"]} data-sticky-pip={idx} />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class="ox-sticky-stage" aria-live="polite">
+            {features.map((feat, idx) => (
+              <div
+                class:list={["ox-sticky-frame", idx === 0 && "is-active"]}
+                data-sticky-frame={idx}
+              >
+                <img src={feat.src} alt={feat.title} loading={idx === 0 ? "eager" : "lazy"} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 3: Migration & Import (Full-bleed clean white surface) -->
+<section id="import" data-ox-page="import" class="ox-band ox-band--clean ox-page-band">
+  <div class="ox-frame">
+    <div class="ox-page-inner">
+      <div class="ox-import-split">
+        <div class="ox-import-copy ox-reveal">
+          <h2>{s.import_title}</h2>
+          <p>{s.import_short}</p>
+          <ul class="ox-import-grid" aria-label={s.import_title}>
+            {importers.map((item) => (
+              <li class:list={["ox-import-cell", item.key && "ox-import-cell--key"]}>
+                {item.name}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <figure class="ox-shot ox-shot--fit ox-reveal ox-reveal--delay">
+          <img
+            src="/images/screenshots/session-manager.webp"
+            alt={s.import_title}
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Page 4: Performance & Memory Benchmarks (Full-bleed warm tint surface) -->
+<section id="performance" data-ox-page="performance" class="ox-band ox-band--tint ox-page-band">
+  <div class="ox-frame">
+    <div class="ox-page-inner">
+      <div class="ox-showcase-head ox-reveal" style="margin-bottom:0;">
+        <h2>{s.perf_title}</h2>
+        <p>{s.perf_desc}</p>
+      </div>
+
+      <div class="ox-seg__wrap ox-reveal ox-reveal--delay">
+        <div class="ox-seg" role="tablist" aria-label={s.perf_title} style="margin-bottom:0;">
+          <button
+            type="button"
+            role="tab"
+            class="ox-seg__btn"
+            aria-selected="true"
+            data-perf-tab="memory"
+          >
+            {s.perf_tab_memory}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="ox-seg__btn"
+            aria-selected="false"
+            data-perf-tab="scrollback"
+          >
+            {s.perf_tab_scrollback}
+          </button>
+        </div>
+      </div>
+
+      <figure class="ox-shot ox-shot--chart ox-reveal ox-reveal--delay" data-perf-panel="memory">
+        <img
+          src="/images/screenshots/memory-comparison.png"
+          alt={s.perf_tab_memory}
+          loading="lazy"
+        />
+      </figure>
+      <figure class="ox-shot ox-shot--chart ox-hidden" data-perf-panel="scrollback">
+        <img
+          src="/images/screenshots/scrollback-comparison.png"
+          alt={s.perf_tab_scrollback}
+          loading="lazy"
+        />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Sticky 01–05 scroll-linked & click-driven showcase (desktop only; mobile uses click accordion)
+  const track = document.getElementById("ox-sticky-track");
+  const items = Array.from(document.querySelectorAll<HTMLElement>("[data-sticky-item]"));
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-sticky-trigger]"));
+  const frames = Array.from(document.querySelectorAll<HTMLElement>("[data-sticky-frame]"));
+  const pips = Array.from(document.querySelectorAll<HTMLElement>("[data-sticky-pip]"));
+  const counterEl = document.getElementById("ox-sticky-counter");
+  const count = items.length;
+  let current = 0;
+
+  function setStepProgress(index: number, localProgress: number) {
+    const clamped = Math.max(0, Math.min(1, localProgress));
+    items.forEach((el, i) => {
+      const value = i === index ? clamped : i < index ? 1 : 0;
+      el.style.setProperty("--ox-step-progress", value.toFixed(3));
+    });
+  }
+
+  function setActive(index: number) {
+    const clamped = Math.max(0, Math.min(count - 1, index));
+    if (clamped === current && items[clamped]?.classList.contains("is-active")) return;
+    current = clamped;
+    items.forEach((el, i) => el.classList.toggle("is-active", i === clamped));
+    triggers.forEach((btn, i) => btn.setAttribute("aria-selected", String(i === clamped)));
+    frames.forEach((fr, i) => fr.classList.toggle("is-active", i === clamped));
+    pips.forEach((pip, i) => pip.classList.toggle("is-active", i === clamped));
+    if (counterEl) {
+      counterEl.textContent = `0${clamped + 1} / 0${count}`;
+    }
+  }
+
+  setStepProgress(0, 0.25);
+
+  triggers.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.stickyTrigger ?? 0);
+      setActive(idx);
+      setStepProgress(idx, 1);
+      if (track && window.matchMedia("(min-width: 60rem)").matches) {
+        const navH = document.getElementById("ox-nav")?.offsetHeight ?? 64;
+        const scrollable = Math.max(1, track.offsetHeight - (window.innerHeight - navH));
+        const targetTop = track.getBoundingClientRect().top + window.scrollY - navH + (scrollable * idx) / Math.max(1, count - 1);
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
+      }
+    });
+  });
+
+  if (track) {
+    let ticking = false;
+    const syncFromScroll = () => {
+      ticking = false;
+      if (!window.matchMedia("(min-width: 60rem)").matches) return;
+      const navH = document.getElementById("ox-nav")?.offsetHeight ?? 64;
+      const rect = track.getBoundingClientRect();
+      const scrollable = Math.max(1, track.offsetHeight - (window.innerHeight - navH));
+      const passed = navH - rect.top;
+      if (passed <= 0) {
+        setActive(0);
+        setStepProgress(0, 0.15);
+        return;
+      }
+      if (passed >= scrollable) {
+        setActive(count - 1);
+        setStepProgress(count - 1, 1);
+        return;
+      }
+      const progress = passed / scrollable;
+      const scaled = progress * count;
+      const idx = Math.min(count - 1, Math.floor(scaled));
+      const localProgress = scaled - idx;
+      setActive(idx);
+      setStepProgress(idx, localProgress);
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(syncFromScroll);
+        }
+      },
+      { passive: true },
+    );
+  }
+
+  // Performance chart switcher
+  const perfTabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-perf-tab]"));
+  const perfPanels = Array.from(document.querySelectorAll<HTMLElement>("[data-perf-panel]"));
+
+  perfTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.perfTab;
+      if (!target) return;
+      perfTabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.perfTab === target)));
+      perfPanels.forEach((p) => p.classList.toggle("ox-hidden", p.dataset.perfPanel !== target));
+    });
+  });
+</script>

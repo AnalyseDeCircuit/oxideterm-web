@@ -13,17 +13,20 @@
     "cta_docs": "Tài liệu",
     "cta_star": "GitHub",
     "workspace_alt": "Không gian làm việc 4 khung của OxideTerm: terminal SSH, shell cục bộ, ghi chú và SFTP",
-    "stage_caption": "Không gian kết hợp: terminal SSH, shell cục bộ, ghi chú Markdown và SFTP trong một thẻ"
+    "stage_caption": "Không gian kết hợp: terminal SSH, shell cục bộ, ghi chú Markdown và SFTP trong một thẻ",
+    "definition": "Trình giả lập terminal và SSH client hiệu năng cao cho kỷ nguyên hiện đại. Nhiều phiên hơn, ít bộ nhớ hơn."
   },
   "stats": {
-    "memory_value": "81 / 24 MB",
-    "memory_label": "Bộ nhớ nhàn rỗi trên macOS & Windows (giảm 74%–87% so với bản 1.x)",
+    "memory_value": "81.3 / 23.5 MB",
+    "memory_label": "Bộ nhớ nhàn rỗi trên macOS & Windows (giảm 74% / 87% so với 1.x)",
     "binary_value": "60–95 MB",
     "binary_label": "Gói cài đặt thuần không dùng Electron hay WebView",
     "reconnect_value": "30 s",
     "reconnect_label": "Thời gian chờ kiểm tra giúp giữ nguyên vim và htop khi mạng chập chờn",
     "ssh_value": "russh",
-    "ssh_label": "Ngăn xếp SSH thuần Rust không phụ thuộc OpenSSL hay libssh2"
+    "ssh_label": "Ngăn xếp SSH thuần Rust hỗ trợ KEX hậu lượng tử & SM2/SM3/SM4 (GMSSL)",
+    "scrollback_value": "3.28 GiB",
+    "scrollback_label": "Ước tính 20 triệu dòng lịch sử so với 26.82 GiB trên xterm.js (−87,8%)"
   },
   "workbench": {
     "badge": "BÀN LÀM VIỆC",
@@ -71,7 +74,9 @@
       "Hỗ trợ OpenAI, Anthropic, Gemini, DeepSeek, Ollama và các điểm cuối tương thích",
       "Tự động che thông tin xác thực và khóa bí mật trước khi gửi ngữ cảnh ra ngoài",
       "Máy chủ MCP tùy chọn cho phép Claude Code hoặc Codex dùng các phiên SSH đã xác thực"
-    ]
+    ],
+    "tab_mixed": "Không gian hỗn hợp",
+    "mixed_caption": "Kết hợp SSH, shell cục bộ, SFTP và ghi chú Markdown tối đa 16 khung mỗi thẻ."
   },
   "architecture": {
     "badge": "KIẾN TRÚC",
@@ -111,7 +116,7 @@
     "copy": "Sao chép lệnh",
     "copied": "Đã chép",
     "macos": "macOS 13.0+",
-    "macos_note": "Nếu cài thủ công từ DMG và bị Gatekeeper chặn, chạy: xattr -cr /Applications/OxideTerm.app",
+    "macos_note": "",
     "windows": "Windows",
     "windows_note": "Scoop tự thêm lệnh oxideterm vào PATH. Nếu SmartScreen cảnh báo khi chạy tệp .exe thủ công, chọn Thông tin thêm → Vẫn chạy.",
     "linux": "Linux",
@@ -121,7 +126,9 @@
     "arm64": "ARM64",
     "x64": "x64",
     "get_latest": "Tải bản phát hành mới nhất",
-    "all_releases": "Xem tất cả bản phát hành & mã kiểm tra trên GitHub"
+    "all_releases": "Xem tất cả bản phát hành & mã kiểm tra trên GitHub",
+    "detected": "Đã phát hiện",
+    "notes_label": "Lưu ý cài đặt"
   },
   "faq": {
     "badge": "FAQ",
@@ -162,5 +169,120 @@
     "legal": "Pháp lý",
     "license_link": "Giấy phép GPL-3.0 →",
     "built_with": "Xây dựng với Astro · Triển khai trên Cloudflare"
+  },
+  "nav": {
+    "proof": "Đo lường",
+    "gallery": "Giao diện",
+    "specs": "Thông số",
+    "features": "Tính năng",
+    "import": "Nhập",
+    "performance": "Hiệu năng",
+    "community": "Cộng đồng"
+  },
+  "sftp_ops": {
+    "title": "Thao tác tệp từ xa không cần chuyển công cụ",
+    "subtitle": "Đăng nhập bằng tài khoản SSH thường, nâng quyền sudo cho riêng khung SFTP khi cần, sửa cấu hình bằng trình soạn thảo quen thuộc để tự tải lên và chỉnh quyền ngay trong cùng quy trình.",
+    "sudo_title": "Nâng quyền sudo SFTP cô lập theo khung",
+    "sudo_desc": "Chuyển một khung SFTP sang root theo nhu cầu trên kết nối SSH sẵn có mà không sửa sudoers. SFTP thường, AI, MCP và plugin không kế thừa phiên nâng quyền, và kết nối lại không tự khôi phục quyền này.",
+    "sudo_detail": "NOPASSWD · Mật khẩu tạm thời · Tự dò hoặc chỉ định sftp-server",
+    "edit_title": "Sửa trực tiếp & tự tải lên từ trình soạn thảo ngoài",
+    "edit_desc": "Nhấp chuột phải tệp từ xa để mở bằng trình soạn thảo tích hợp hoặc VS Code, Sublime Text, Notepad++ hay công cụ tùy chọn. Theo dõi theo sự kiện kiểm tra xung đột phiên bản trước khi tải lên.",
+    "edit_detail": "Hỗ trợ lưu nguyên tử · Phát hiện xung đột · Giữ bản sửa cục bộ khi rớt mạng",
+    "chmod_title": "Trình sửa quyền 12-bit & chmod hàng loạt",
+    "chmod_desc": "Chỉnh quyền chủ sở hữu, nhóm, người khác cùng SetUID, SetGID và Sticky Bit đồng bộ trực tiếp với mã bát phân. Chọn nhiều tệp hỗ trợ ô kiểm ba trạng thái để không ghi đè bit giữ nguyên.",
+    "chmod_detail": "Đồng bộ bát phân 0000–7777 · Sửa hàng loạt 3 trạng thái · Nhật ký SFTP SETSTAT",
+    "also_label": "Tích hợp sẵn:",
+    "also_items": "Hàng đợi song song · Giới hạn băng thông · Tạm dừng/tiếp tục · Dự phòng SCP · FTP/FTPS · trzsz & ZMODEM · Xem trước nhiều định dạng"
+  },
+  "migration": {
+    "title": "Nhập sẵn danh sách máy chủ, phủ trọn giao thức",
+    "subtitle": "Chuyển phiên đã lưu từ các công cụ bạn đang dùng và gom terminal, truyền tệp, màn hình từ xa và MCP vào một ứng dụng gốc duy nhất.",
+    "import_title": "Nhập từ hơn 20 ứng dụng & định dạng",
+    "import_desc": "Giữ nguyên máy chủ, cổng, người dùng, nhóm thư mục và chuỗi ProxyJump mà không phải nhập lại thủ công.",
+    "ai_import_tag": "Nhập thông minh AI",
+    "import_security": "Siêu dữ liệu kết nối được mã hóa cục bộ bằng ChaCha20-Poly1305; mật khẩu, cụm mật khẩu khóa và API key nằm trong kho khóa hệ điều hành.",
+    "proto_title": "Phạm vi giao thức & không gian làm việc",
+    "proto_shell_label": "Shell & Terminal",
+    "proto_shell_items": "SSH (russh), Mosh, Eternal Terminal (ET), Shell cục bộ, WSL, shell container Docker, chế độ tmux -CC, tối đa 16 khung mỗi thẻ",
+    "proto_transfer_label": "Truyền tệp",
+    "proto_transfer_items": "SFTP (nâng quyền sudo, chmod 12-bit, đồng bộ trình soạn thảo ngoài), dự phòng SCP, FTP/FTPS, trzsz, ZMODEM, quản lý tệp cục bộ",
+    "proto_network_label": "Mạng & Màn hình từ xa",
+    "proto_network_items": "Chuyển tiếp cổng cục bộ (-L), từ xa (-R), SOCKS5 (-D), X11, RDP / VNC / SPICE (plugin + cổng SSH), Serial, Telnet, BLE",
+    "proto_ai_label": "AI, MCP & Plugin",
+    "proto_ai_items": "Chế độ ngoại tuyến --offline, OxideSens AI BYOK, Claude Code & Codex qua ACP, MCP thu hồi được, SKILL.md, plugin 3 tầng"
+  },
+  "proof": {
+    "memory_title": "Bộ nhớ nhàn rỗi trên macOS & Windows sau khi chuyển từ Tauri (1.x) sang GPUI gốc (2.0).",
+    "memory_note": "Không Electron · Không WebView · Không GC · Vẽ trực tiếp trên GPU.",
+    "scrollback_title": "Ước tính bộ nhớ lịch sử cho 20 terminal × 1.000.000 dòng mỗi terminal.",
+    "scrollback_note": "Header 56 B + văn bản nén 120 B (176 B/dòng) so với xterm.js 6.0 (1.440 B/dòng).",
+    "probe_desc": "Thăm dò gia hạn 30 giây giữ vim và htop sống sót qua các lần rớt mạng ngắn.",
+    "russh_desc": "SSH thuần Rust không cần OpenSSL hay libssh2, hỗ trợ KEX hậu lượng tử và SM2/SM3/SM4 (GMSSL).",
+    "offline_desc": "Một công tắc (--offline) tắt kiểm tra cập nhật và kho plugin cho mạng cách ly. Không tài khoản, không thu thập dữ liệu."
+  },
+  "broadsheet": {
+    "agents_heading": "Coding agent, ngoại tuyến và kiến trúc",
+    "agents_sub": "Sẵn sàng cho coding agent khi bạn cần, im lặng và hoàn toàn ngoại tuyến khi không.",
+    "acp_title": "ACP, MCP thu hồi được và SKILL.md",
+    "acp_desc": "Claude Code và Codex kết nối qua ACP; MCP cho phép agent đọc terminal đang mở và truy cập máy chủ qua jump-host với quyền có thể thu hồi bất kỳ lúc nào. AI BYOK tắt mặc định.",
+    "offline_title": "Sẵn sàng ngoại tuyến và bảo mật cục bộ",
+    "offline_desc": "Mật khẩu và API key nằm trong kho khóa hệ điều hành và được xóa 0 khi giải phóng. Siêu dữ liệu mã hóa ChaCha20-Poly1305; bản xuất .oxide dùng Argon2id (256 MB, 4 vòng).",
+    "multiplex_title": "Ghép kênh trên một kết nối (NodeRouter)",
+    "multiplex_desc": "Terminal, SFTP, chuyển tiếp cổng và IDE tích hợp dùng chung một kết nối SSH đã xác thực. ProxyJump nhiều chặng và TOTP gắn liền với nút mạng.",
+    "plugins_title": "Plugin 3 tầng và 11 ngôn ngữ",
+    "plugins_desc": "Plugin Manifest, Wasmtime WASM sandbox và Process (gồm RDP/VNC/SPICE và FIDO) với kiểm duyệt quyền trước khi bật."
+  },
+  "reviews": {
+    "title": "Tiếng nói từ cộng đồng",
+    "credit": "Dịch từ tiếng Trung · LINUX DO và NodeSeek",
+    "quotes": {
+      "626": "Tôi đã thử nhiều ứng dụng. Với ứng dụng này, chỉ cần nhập ssh-config là dùng được ngay. Cấu hình hiện có của tôi hoàn toàn tương thích.",
+      "sysz": "Tôi dùng OxideTerm đã lâu. Dùng thích đến mức tôi chẳng buồn thử các trình đầu cuối SSH khác nữa.",
+      "geek": "Đây là lý do tôi thích ứng dụng gốc: tốn ít bộ nhớ mà vẫn chạy mượt.",
+      "fscarmen": "Dùng rất thích, quan trọng là cập nhật liên tục — mình đã bỏ hẳn FinalShell và WindTerm rồi.",
+      "leeechsh": "Tôi dùng OxideTerm đã lâu, gần đây mới thử bản xem trước GPUI. Mượt vô cùng, mong chờ những cải tiến tiếp theo.",
+      "xmlys": "Tôi ủng hộ mã nguồn mở. Chỉnh sửa tệp trong container ngay trên giao diện đồ họa rất tiện.",
+      "Leon6868": "Không ngờ GPUI làm hiệu ứng mượt đến vậy mà bộ nhớ chỉ khoảng 80 MB. Phần mềm hoàn thiện rất tốt!",
+      "jrerrq": "Chạy native trên Windows chứ không dùng Electron, chỉ tốn vài chục MB RAM ngang Xshell.",
+      "liuliuliuliu": "Chưa nói gì nhiều, cứ phần mềm nào bỏ WebView và Electron là mình ủng hộ ngay.",
+      "Nanase": "Thấy chữ “không Electron” là phải đăng nhập ngay để thả một like thật lớn.",
+      "alex701": "Mức giảm RAM khi chạy nền sau khi chuyển sang native rất ấn tượng.",
+      "hutday": "Tìm phần mềm thay thế WindTerm đã lâu, bản này trải nghiệm tốt nhất hiện tại. Đã gắn sao!",
+      "thexsx": "Dùng thử OxideTerm thấy rất ổn, đầy đủ tính năng và không hay bị rớt kết nối.",
+      "smilenceX": "Tải về xem qua thấy mọi tính năng mình cần đều có đủ. Đã gắn sao và đang trải nghiệm."
+    }
+  },
+  "showcase": {
+    "menu": "Trình đơn",
+    "estimate": "Ước tính trên hệ 64 bit · 120 cột ASCII với kiểu mặc định",
+    "workspace_title": "Một cửa sổ cho mọi phiên làm việc",
+    "workspace_desc": "Kết hợp SSH, shell cục bộ, SFTP và ghi chú tối đa 16 khung. Vẽ gốc trên GPU với ~81 MB nhàn rỗi trên macOS và ~24 MB trên Windows.",
+    "sftp_title": "Thao tác tệp từ xa không cần đổi công cụ",
+    "sftp_desc": "SFTP hai khung trên phiên SSH đang mở, hỗ trợ nâng quyền sudo theo khung, tự tải lên từ trình soạn thảo ngoài và chỉnh quyền 12-bit.",
+    "ide_title": "IDE từ xa tích hợp",
+    "ide_desc": "Chỉnh sửa dự án từ xa và tệp trong container Docker kèm trạng thái Git và chống xung đột.",
+    "forward_title": "Chuyển tiếp cổng",
+    "forward_desc": "Tự phát hiện cổng đang lắng nghe và quản lý trực quan đường hầm cục bộ, từ xa và SOCKS5.",
+    "more_summary": "Tích hợp sẵn: plugin RDP/VNC/SPICE, ACP & MCP thu hồi được cho Claude Code và Codex, chế độ --offline và oxideterm CLI.",
+    "perf_title": "Nhiều phiên hơn, ít bộ nhớ hơn",
+    "perf_desc": "Vẽ gốc trên GPU bằng GPUI — không Electron, không WebView, không GC. Bộ nhớ nhàn rỗi giảm 74%–87% so với 1.x và lịch sử cuộn nhẹ hơn 8,2 lần so với xterm.js.",
+    "perf_tab_memory": "Bộ nhớ nhàn rỗi (−74% / −87%)",
+    "perf_tab_scrollback": "Lịch sử 20 triệu dòng (−87,8%)",
+    "import_title": "Chuyển toàn bộ máy chủ hiện có sang",
+    "import_desc": "Nhập máy chủ, nhóm và cấu hình máy chủ trung gian, bao gồm các quy tắc Match và ProxyJump. Xem trước khi lưu.",
+    "feat_01_title": "Đa phiên & không gian chia khung",
+    "feat_02_title": "SFTP & quản lý tệp từ xa",
+    "feat_02_points": [
+      "Nâng quyền sudo SFTP cô lập theo khung mà không sửa sudoers",
+      "Sửa trực tiếp hoặc tự tải lên từ trình soạn thảo ngoài kèm kiểm tra xung đột",
+      "Trình sửa quyền 12-bit & chmod hàng loạt (SetUID / SetGID / Sticky Bit)"
+    ],
+    "feat_03_title": "IDE từ xa & sửa tệp container",
+    "feat_04_title": "Chuyển tiếp cổng & mạng",
+    "feat_05_title": "OxideSens & AI agent",
+    "import_short": "Nhập máy chủ, nhóm thư mục và chuỗi ProxyJump kèm xem trước trước khi lưu.",
+    "import_expand_label": "Hiện tất cả hơn 20 định dạng hỗ trợ",
+    "community_title": "Tiếng nói từ cộng đồng",
+    "community_desc": "Trích dẫn thực tế từ LINUX DO và NodeSeek, kèm liên kết đến bài viết gốc."
   }
 }

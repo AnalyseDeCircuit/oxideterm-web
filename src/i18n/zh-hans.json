@@ -13,17 +13,20 @@
     "cta_docs": "文档",
     "cta_star": "GitHub",
     "workspace_alt": "OxideTerm 四分屏工作区：SSH 终端、本地 Shell、笔记与 SFTP",
-    "stage_caption": "混合工作区：同一标签页内并排使用 SSH 终端、本地 Shell、Markdown 笔记与 SFTP"
+    "stage_caption": "混合工作区：同一标签页内并排使用 SSH 终端、本地 Shell、Markdown 笔记与 SFTP",
+    "definition": "面向现代远程服务器的高性能终端模拟器与 SSH 客户端。更多会话，更低内存。"
   },
   "stats": {
-    "memory_value": "81 / 24 MB",
-    "memory_label": "macOS 与 Windows 闲置内存（较 1.x 降低 74%–87%）",
+    "memory_value": "81.3 / 23.5 MB",
+    "memory_label": "macOS 与 Windows 空闲内存（较 1.x Tauri 降低 74% / 87%）",
     "binary_value": "60–95 MB",
     "binary_label": "原生桌面安装包，无需 Electron 或系统 WebView",
     "reconnect_value": "30 s",
     "reconnect_label": "断线宽限期探测，网络闪断后保留 vim 与 htop 现场",
     "ssh_value": "russh",
-    "ssh_label": "纯 Rust SSH 协议栈，不依赖 OpenSSL 或 libssh2"
+    "ssh_label": "纯 Rust SSH 协议栈，支持后量子密钥交换与 SM2/SM3/SM4 国密算法",
+    "scrollback_value": "3.28 GiB",
+    "scrollback_label": "2000 万行历史回滚估算占用，较 xterm.js（26.82 GiB）降低 87.8%"
   },
   "workbench": {
     "badge": "工作台",
@@ -71,7 +74,9 @@
       "支持 OpenAI、Anthropic、Gemini、DeepSeek、Ollama 及兼容端点",
       "终端或文件内容发往模型前自动进行密钥与凭据脱敏拦截",
       "可选开启外部 MCP 服务，让 Claude Code 或 Codex 直接操作跳板机后的会话"
-    ]
+    ],
+    "tab_mixed": "混合工作区",
+    "mixed_caption": "同一标签页内自由混排 SSH 终端、本地 Shell、SFTP 与笔记，最多 16 分屏。"
   },
   "architecture": {
     "badge": "架构设计",
@@ -111,7 +116,7 @@
     "copy": "复制命令",
     "copied": "已复制",
     "macos": "macOS 13.0+",
-    "macos_note": "若通过 DMG 手动安装且被 Gatekeeper 拦截，可执行：xattr -cr /Applications/OxideTerm.app",
+    "macos_note": "",
     "windows": "Windows",
     "windows_note": "Scoop 会自动将 oxideterm CLI 写入 PATH。手动运行 .exe 若遇 SmartScreen 提示，点“更多信息 → 仍要运行”。",
     "linux": "Linux",
@@ -121,7 +126,9 @@
     "arm64": "ARM64",
     "x64": "x64",
     "get_latest": "获取最新版本",
-    "all_releases": "前往 GitHub 查看全部版本与校验和"
+    "all_releases": "前往 GitHub 查看全部版本与校验和",
+    "detected": "当前系统",
+    "notes_label": "安装说明"
   },
   "faq": {
     "badge": "常见问题",
@@ -162,5 +169,120 @@
     "legal": "法律",
     "license_link": "GPL-3.0 许可证 →",
     "built_with": "使用 Astro 构建 · 部署于 Cloudflare"
+  },
+  "nav": {
+    "proof": "性能实测",
+    "gallery": "实机界面",
+    "specs": "规格",
+    "features": "功能",
+    "import": "导入",
+    "performance": "性能",
+    "community": "社区"
+  },
+  "sftp_ops": {
+    "title": "无需切工具的远程文件运维流",
+    "subtitle": "以普通 SSH 账号登录，按需在单个 SFTP 窗格开启 sudo 提权，用内置或熟悉的外部编辑器改完保存自动回传，再顺手调整权限。",
+    "sudo_title": "窗格隔离的 sudo SFTP 提权",
+    "sudo_desc": "复用现有 SSH 连接按需切到 root SFTP，无需改动服务器 sudoers。普通 SFTP、AI、MCP 与插件不会隐式继承提权会话，断线重连后也不静默恢复提权授权。",
+    "sudo_detail": "支持 NOPASSWD · 临时密码 · 自动探测或自定义 sftp-server",
+    "edit_title": "右键直编与外部编辑器自动回传",
+    "edit_desc": "右键远程文件可直接用内置编辑器打开，或调用 VS Code、Sublime Text、Notepad++ 等外部编辑器。基于文件系统事件监听保存，上传前校验远端版本冲突。",
+    "edit_detail": "兼容原子保存 · 冲突检测 · 断线保留本地未同步修改",
+    "chmod_title": "12 位文件权限编辑与批量 chmod",
+    "chmod_desc": "勾选框与八进制实时双向联动，完整支持所有者/用户组/其他权限及 SetUID、SetGID、Sticky Bit；多选文件时采用三态勾选，批量修改不误伤无关权限位。",
+    "chmod_detail": "0000–7777 双向同步 · 多选三态 · SFTP SETSTAT 审计记录",
+    "also_label": "同样内置：",
+    "also_items": "并行传输队列 · 限速与暂停续传 · SCP 回退 · FTP/FTPS · trzsz 与 ZMODEM · 多格式内置预览"
+  },
+  "migration": {
+    "title": "一键导入旧配置，覆盖完整运维协议",
+    "subtitle": "从常用 SSH 与文件工具直接迁移主机清单，把终端、传输、远程桌面与外部 MCP 收拢在一个原生窗口内。",
+    "import_title": "支持 20+ 客户端与格式导入",
+    "import_desc": "自动迁移主机地址、端口、用户名、分组目录与 ProxyJump 跳板链，不必逐条重录。",
+    "ai_import_tag": "AI 智能导入",
+    "import_security": "已保存连接元数据使用 ChaCha20-Poly1305 本地加密落盘，密码、私钥口令与 API 密钥仅存于系统钥匙串。",
+    "proto_title": "协议与工作区能力矩阵",
+    "proto_shell_label": "终端与 Shell",
+    "proto_shell_items": "SSH (russh)、Mosh、Eternal Terminal (ET)、本地终端、WSL、Docker 容器 Shell、原生 tmux -CC、单标签最多 16 分屏",
+    "proto_transfer_label": "文件传输",
+    "proto_transfer_items": "SFTP（sudo 提权、12 位权限编辑、外部编辑器回传）、SCP 回退、FTP/FTPS、trzsz、ZMODEM、本地文件管理器",
+    "proto_network_label": "隧道与远程桌面",
+    "proto_network_items": "本地 (-L) / 远程 (-R) / SOCKS5 (-D) 转发、X11、插件化 RDP / VNC / SPICE（支持 SSH 网关）、串口、Telnet、BLE",
+    "proto_ai_label": "AI、MCP 与扩展",
+    "proto_ai_items": "支持 --offline 离线模式、自带密钥 OxideSens AI（发送前脱敏）、Claude Code / Codex ACP 接入、可撤回 MCP、SKILL.md 与三级插件"
+  },
+  "proof": {
+    "memory_title": "从 Tauri（1.x）迁移至原生 GPUI（2.0）后的 macOS 与 Windows 空闲内存对比。",
+    "memory_note": "无 Electron · 无 WebView · 无 GC · 进程内 GPU 原生绘制。",
+    "scrollback_title": "20 个终端各保留 100 万行历史时的估算回滚内存占用。",
+    "scrollback_note": "56 B 行头 + 120 B 压缩文本（176 B/行），对比 xterm.js 6.0（1,440 B/行）。",
+    "probe_desc": "30 秒断线宽限期探测，网络闪断后保留 vim 与 htop 现场。",
+    "russh_desc": "纯 Rust SSH 协议栈，不依赖 OpenSSL / libssh2，支持后量子密钥交换与 SM2/SM3/SM4 国密。",
+    "offline_desc": "一个开关（或 --offline）关闭更新与插件市场请求，适配隔离内网；无账号、无遥测。"
+  },
+  "broadsheet": {
+    "agents_heading": "编程 Agent、离线与工程架构",
+    "agents_sub": "需要时直接协作编程 Agent，不需要时完全静默离线。",
+    "acp_title": "ACP、可撤回 MCP 与 SKILL.md",
+    "acp_desc": "Claude Code 与 Codex 通过 ACP 接入；MCP 允许 Agent 读取已打开终端并操作跳板机后的主机，权限随时可撤回。自带密钥 OxideSens AI 默认关闭。",
+    "offline_title": "离线就绪与本地优先安全边界",
+    "offline_desc": "密码与 API 密钥仅存于系统钥匙串并在释放时清零。本地连接配置以 ChaCha20-Poly1305 加密，.oxide 导出采用 Argon2id（256 MB，4 次迭代）。",
+    "multiplex_title": "单连接多路复用（NodeRouter）",
+    "multiplex_desc": "终端、SFTP、端口转发与内置远程 IDE 共享同一条已认证 SSH 连接，多跳 ProxyJump 与 TOTP 验证绑定到节点本身。",
+    "plugins_title": "三级插件模型与 11 种语言",
+    "plugins_desc": "支持纯清单、Wasmtime 沙盒 WASM 与独立进程插件（含 RDP/VNC/SPICE 与 FIDO），启用前逐项审查权限。"
+  },
+  "reviews": {
+    "title": "来自社区的声音",
+    "credit": "摘自 LINUX DO 与 NodeSeek",
+    "quotes": {
+      "626": "这是目前用过这么多直接导入ssh-config就能直接用的\n直接兼容我现在的配置",
+      "sysz": "确实很不错，用了很久了，其它的ssh终端都懒得试用了，OxideTerm已经非常好用。",
+      "geek": "厉害了，就喜欢原生应用，内存占用低还流畅",
+      "fscarmen": "太好用了，更重要的是持续更新，不断完善，我已经放弃了 FinalShell 和 WindTerm 了。",
+      "leeechsh": "一直在用佬的oxideterm，最近发现更新了gpui 预览版，无比丝滑，期待后续优化",
+      "xmlys": "支持开源，直接图形化改容器内文件挺实用",
+      "Leon6868": "GPUI 居然能做那么流畅的动画，整体占用确实在 80MB 左右，非常精良的软件！",
+      "jrerrq": "OxideTerm 似乎是原生 Win？不是 Electron，就几十内存堪比 Xshell。",
+      "liuliuliuliu": "别的先不说，抛弃 WebView / Electron 的软件我就要支持一下。",
+      "Nanase": "看到零 Electron，不得不上线给楼主一个大大的赞。",
+      "alex701": "原生后空载内存降幅很扎实。",
+      "hutday": "找能替换 WindTerm 的软件很长时间了，目前这个体验最好，已 Star，期待持续更新，越来越好用！",
+      "thexsx": "看到一个新的客户端 OxideTerm 感觉很不错啊，功能很齐全，也不会经常断开。",
+      "smilenceX": "下载简单看了一下，我想要的功能都有了。已 Star，正在试用，感谢 OP。"
+    }
+  },
+  "showcase": {
+    "menu": "菜单",
+    "estimate": "120 列默认样式 ASCII，64 位估算",
+    "workspace_title": "在一个窗口完成全部远程工作",
+    "workspace_desc": "单标签页支持最多 16 个分屏，自由混排 SSH、本地终端、SFTP 与笔记。GPU 原生绘制，macOS 空闲约 81 MB、Windows 约 24 MB，历史回滚较 xterm.js 省 87.8% 内存。",
+    "sftp_title": "无需切工具的远程文件运维",
+    "sftp_desc": "复用当前 SSH 连接的双栏 SFTP，支持窗格隔离的 sudo 提权、右键直编与外部编辑器保存自动回传，以及 12 位文件权限编辑。",
+    "ide_title": "内置远程编辑器",
+    "ide_desc": "多标签编辑远程项目与 Docker 容器内文件，带 Git 状态与保存冲突保护。",
+    "forward_title": "可视化端口转发",
+    "forward_desc": "自动发现远端监听端口，一键建立本地、远程与 SOCKS5 隧道并在重连后恢复。",
+    "more_summary": "同样内置：RDP/VNC/SPICE 插件、面向 Claude Code 与 Codex 的 ACP / 可撤回 MCP、--offline 离线模式与 oxideterm CLI。",
+    "perf_title": "更多会话，更低内存",
+    "perf_desc": "基于 GPUI 在 GPU 上原生绘制，无 Electron、无 WebView、无 GC。空闲内存较 1.x 降低 74%–87%，2000 万行历史回滚占用仅为 xterm.js 的 1/8.2。",
+    "perf_tab_memory": "空闲内存对比（−74% / −87%）",
+    "perf_tab_scrollback": "2000 万行回滚（−87.8%）",
+    "import_title": "把现有主机清单一键带过来",
+    "import_desc": "导入主机、分组和跳板配置，支持 Match 与 ProxyJump。保存前可预览，无需逐条重录。",
+    "feat_01_title": "多会话与分屏工作区",
+    "feat_02_title": "SFTP 与远程文件管理",
+    "feat_02_points": [
+      "窗格隔离的 sudo SFTP 提权，无需修改服务器 sudoers",
+      "右键内置直编，或调用外部编辑器保存后自动回传并校验冲突",
+      "12 位文件权限编辑器与三态批量 chmod（含 SetUID / SetGID / Sticky Bit）"
+    ],
+    "feat_03_title": "远程 IDE 与容器编辑",
+    "feat_04_title": "端口转发与网络",
+    "feat_05_title": "OxideSens 与 AI Agent",
+    "import_short": "自动迁移主机、分组与 ProxyJump 跳板链，保存前可逐条预览。",
+    "import_expand_label": "展开全部 20+ 支持格式",
+    "community_title": "来自社区的声音",
+    "community_desc": "摘自 LINUX DO 与 NodeSeek 公开讨论，保留原始表达与出处链接。"
   }
 }

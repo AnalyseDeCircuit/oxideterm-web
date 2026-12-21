@@ -13,17 +13,20 @@
     "cta_docs": "문서",
     "cta_star": "GitHub",
     "workspace_alt": "SSH 터미널, 로컬 셸, 메모, SFTP를 함께 연 OxideTerm 4분할 화면",
-    "stage_caption": "혼합 워크스페이스: SSH 터미널, 로컬 셸, 마크다운 메모, SFTP를 한 탭에 배치"
+    "stage_caption": "혼합 워크스페이스: SSH 터미널, 로컬 셸, 마크다운 메모, SFTP를 한 탭에 배치",
+    "definition": "현대를 위한 고성능 터미널 에뮬레이터 및 SSH 클라이언트. 더 많은 세션, 더 적은 메모리."
   },
   "stats": {
-    "memory_value": "81 / 24 MB",
-    "memory_label": "macOS·Windows 유휴 메모리 (1.x 대비 74%–87% 절감)",
+    "memory_value": "81.3 / 23.5 MB",
+    "memory_label": "macOS 및 Windows 유휴 메모리 (1.x Tauri 대비 74% / 87% 절감)",
     "binary_value": "60–95 MB",
     "binary_label": "Electron 및 시스템 WebView가 없는 네이티브 데스크톱 패키지",
     "reconnect_value": "30 s",
     "reconnect_label": "유예 시간 프로브로 짧은 끊김 후에도 vim과 htop 상태 유지",
     "ssh_value": "russh",
-    "ssh_label": "OpenSSL·libssh2가 필요 없는 순수 Rust SSH 스택"
+    "ssh_label": "순수 Rust SSH 스택 (양자 내성 KEX 및 SM2/SM3/SM4 GMSSL 지원)",
+    "scrollback_value": "3.28 GiB",
+    "scrollback_label": "2천만 줄 스크롤백 추정치 (xterm.js 26.82 GiB 대비 −87.8%)"
   },
   "workbench": {
     "badge": "워크벤치",
@@ -71,7 +74,9 @@
       "OpenAI, Anthropic, Gemini, DeepSeek, Ollama 및 호환 엔드포인트 지원",
       "터미널 출력이나 파일 컨텍스트를 모델에 보내기 전 자격 증명·비밀 키 자동 마스킹",
       "외부 MCP 서버를 켜면 로컬의 Claude Code나 Codex가 점프 호스트 뒤 세션에 접근 가능"
-    ]
+    ],
+    "tab_mixed": "워크스페이스",
+    "mixed_caption": "SSH, 로컬 셸, SFTP, 노트를 한 탭에서 최대 16분할로 혼합 배치합니다."
   },
   "architecture": {
     "badge": "아키텍처",
@@ -111,7 +116,7 @@
     "copy": "명령 복사",
     "copied": "복사됨",
     "macos": "macOS 13.0+",
-    "macos_note": "DMG로 수동 설치했을 때 Gatekeeper가 차단하면 다음을 실행하세요: xattr -cr /Applications/OxideTerm.app",
+    "macos_note": "",
     "windows": "Windows",
     "windows_note": "Scoop은 oxideterm CLI도 PATH에 추가합니다. 수동 .exe 실행 시 SmartScreen 경고가 뜨면 '추가 정보 → 실행'을 선택하세요.",
     "linux": "Linux",
@@ -121,7 +126,9 @@
     "arm64": "ARM64",
     "x64": "x64",
     "get_latest": "최신 버전 받기",
-    "all_releases": "GitHub에서 전체 릴리스 및 체크섬 보기"
+    "all_releases": "GitHub에서 전체 릴리스 및 체크섬 보기",
+    "detected": "현재 OS",
+    "notes_label": "설치 참고사항"
   },
   "faq": {
     "badge": "FAQ",
@@ -162,5 +169,120 @@
     "legal": "법적 정보",
     "license_link": "GPL-3.0 라이선스 →",
     "built_with": "Astro로 빌드 · Cloudflare에 배포"
+  },
+  "nav": {
+    "proof": "벤치마크",
+    "gallery": "화면",
+    "specs": "사양",
+    "features": "기능",
+    "import": "가져오기",
+    "performance": "성능",
+    "community": "커뮤니티"
+  },
+  "sftp_ops": {
+    "title": "도구 전환 없이 끝내는 원격 파일 운영",
+    "subtitle": "일반 SSH 계정으로 접속한 뒤 필요한 패널만 sudo SFTP로 승격하고, 내장 또는 외부 편집기로 저장 즉시 업로드하며 파일 권한까지 한 번에 조정합니다.",
+    "sudo_title": "패널 격리형 sudo SFTP 승격",
+    "sudo_desc": "sudoers를 수정하지 않고 기존 SSH 전송을 공유해 필요한 SFTP 패널만 root로 전환합니다. 일반 SFTP, AI, MCP, 플러그인은 권한을 상속하지 않으며 재연결 시 자동 복원되지 않습니다.",
+    "sudo_detail": "NOPASSWD 지원 · 임시 비밀번호 · sftp-server 자동 감지 및 수동 지정",
+    "edit_title": "우클릭 즉시 편집 및 외부 편집기 자동 업로드",
+    "edit_desc": "원격 파일을 우클릭해 내장 편집기나 VS Code, Sublime Text, Notepad++ 등 외부 편집기로 엽니다. 파일 시스템 이벤트로 저장을 감지하고 원격 버전 충돌을 확인한 뒤 업로드합니다.",
+    "edit_detail": "원자적 저장 감지 · 충돌 확인 · 연결 끊김 시 로컬 수정 보존",
+    "chmod_title": "12비트 권한 편집기 및 일괄 chmod",
+    "chmod_desc": "소유자·그룹·기타 rwx와 SetUID, SetGID, Sticky Bit를 8진수 입력과 양방향 동기화합니다. 다중 선택 시 3상태 체크박스로 변경하지 않은 비트를 안전하게 유지합니다.",
+    "chmod_detail": "0000–7777 동기화 · 3상태 일괄 수정 · SFTP SETSTAT 감사 기록",
+    "also_label": "함께 내장:",
+    "also_items": "병렬 전송 큐 · 속도 제한 및 일시정지/재개 · SCP 폴백 · FTP/FTPS · trzsz 및 ZMODEM · 내장 미리보기"
+  },
+  "migration": {
+    "title": "기존 호스트를 그대로 가져오고 전체 스택을 커버",
+    "subtitle": "이미 사용 중인 도구에서 연결 목록을 가져와 터미널, 파일 전송, 원격 데스크톱, MCP 연동을 하나의 네이티브 창에서 다룹니다.",
+    "import_title": "20개 이상의 클라이언트 및 형식 가져오기",
+    "import_desc": "호스트, 포트, 사용자, 그룹, ProxyJump 경로를 수동 입력 없이 그대로 옮깁니다.",
+    "ai_import_tag": "AI 스마트 가져오기",
+    "import_security": "저장된 연결 메타데이터는 ChaCha20-Poly1305로 로컬 암호화되며 비밀번호와 API 키는 OS 키체인에 보관됩니다.",
+    "proto_title": "프로토콜 및 워크스페이스 지원 범위",
+    "proto_shell_label": "셸 및 터미널",
+    "proto_shell_items": "SSH (russh), Mosh, Eternal Terminal (ET), 로컬 셸, WSL, Docker 컨테이너 셸, tmux -CC 제어 모드, 탭당 최대 16분할",
+    "proto_transfer_label": "파일 전송",
+    "proto_transfer_items": "SFTP (sudo 승격, 12비트 chmod, 외부 편집기 자동 업로드), SCP 폴백, FTP/FTPS, trzsz, ZMODEM, 로컬 파일 관리자",
+    "proto_network_label": "네트워크 및 데스크톱",
+    "proto_network_items": "로컬 (-L) / 원격 (-R) / SOCKS5 (-D) 포워딩, X11, RDP / VNC / SPICE (플러그인 + SSH 게이트웨이), Serial, Telnet, BLE",
+    "proto_ai_label": "AI, MCP 및 플러그인",
+    "proto_ai_items": "--offline 오프라인 모드, BYOK OxideSens AI, Claude Code / Codex ACP 연동, 철회 가능한 MCP, SKILL.md, 3단계 플러그인"
+  },
+  "proof": {
+    "memory_title": "Tauri (1.x)에서 네이티브 GPUI (2.0)로 전환한 macOS·Windows 유휴 메모리 비교.",
+    "memory_note": "Electron 없음 · WebView 없음 · GC 없음 · GPU 네이티브 렌더링.",
+    "scrollback_title": "터미널 20개 × 각 100만 줄 스크롤백 기준 추정 메모리 사용량.",
+    "scrollback_note": "56 B 행 헤더 + 120 B 압축 텍스트 (176 B/행) 대 xterm.js 6.0 (1,440 B/행).",
+    "probe_desc": "30초 유예 프로브로 일시적인 네트워크 끊김에도 vim과 htop을 유지합니다.",
+    "russh_desc": "OpenSSL·libssh2 없는 순수 Rust SSH 스택. 양자 내성 KEX 및 SM2/SM3/SM4(GMSSL) 지원.",
+    "offline_desc": "--offline 스위치로 업데이트 확인과 마켓플레이스 요청을 차단합니다. 계정·텔레메트리 없음."
+  },
+  "broadsheet": {
+    "agents_heading": "코딩 에이전트, 오프라인 및 아키텍처",
+    "agents_sub": "원할 때는 에이전트와 협업하고, 필요 없을 때는 완전 오프라인으로 동작합니다.",
+    "acp_title": "ACP, 철회 가능한 MCP 및 SKILL.md",
+    "acp_desc": "Claude Code와 Codex는 ACP로 연결되며, MCP로 열린 터미널과 점프 호스트 세션에 접근할 수 있고 권한은 언제든 철회할 수 있습니다.",
+    "offline_title": "오프라인 지원 및 로컬 우선 보안 경계",
+    "offline_desc": "비밀번호와 API 키는 OS 키체인에 저장되고 해제 시 0으로 초기화됩니다. 메타데이터는 ChaCha20-Poly1305, .oxide 내보내기는 Argon2id(256 MB, 4회)를 사용합니다.",
+    "multiplex_title": "단일 연결 다중화 (NodeRouter)",
+    "multiplex_desc": "터미널, SFTP, 포트 포워딩, 내장 IDE가 하나의 인증된 SSH 전송을 공유하며 다중 ProxyJump와 TOTP도 노드에 유지됩니다.",
+    "plugins_title": "3단계 플러그인 및 11개 언어",
+    "plugins_desc": "Manifest, Wasmtime WASM 샌드박스, 독립 프로세스 플러그인(RDP/VNC/SPICE·FIDO 포함)을 활성화 전 권한 검토와 함께 제공합니다."
+  },
+  "reviews": {
+    "title": "커뮤니티의 목소리",
+    "credit": "중국어 원문 번역 · LINUX DO · NodeSeek",
+    "quotes": {
+      "626": "여러 클라이언트를 써 봤는데, 이건 ssh-config를 가져오자마자 바로 쓸 수 있었어요. 기존 설정이 그대로 호환돼요.",
+      "sysz": "OxideTerm을 오래 써 왔어요. 워낙 쓰기 좋아서 이제 다른 SSH 터미널은 써 볼 생각도 안 들어요.",
+      "geek": "역시 네이티브 앱이 좋아요. 메모리를 적게 쓰면서도 부드럽게 돌아가네요.",
+      "fscarmen": "정말 편하고 무엇보다 꾸준히 업데이트됩니다. 이미 FinalShell과 WindTerm에서 완전히 갈아탔습니다.",
+      "leeechsh": "OxideTerm을 계속 쓰고 있어요. 최근에 GPUI 미리 보기 버전을 써 봤는데 정말 부드러워요. 앞으로의 개선도 기대됩니다.",
+      "xmlys": "오픈 소스를 응원합니다. GUI에서 컨테이너 안의 파일을 바로 편집할 수 있어 정말 편리해요.",
+      "Leon6868": "GPUI로 이렇게 부드러운 애니메이션이 가능하다니 놀랍네요. 전체 메모리도 80MB 수준으로 정말 잘 만든 소프트웨어입니다.",
+      "jrerrq": "Electron이 아닌 네이티브 Windows 앱이네요. 수십 MB 메모리 사용량이 Xshell에 견줄 만합니다.",
+      "liuliuliuliu": "다른 건 몰라도 WebView와 Electron을 과감히 버린 소프트웨어는 무조건 응원합니다.",
+      "Nanase": "'제로 Electron'이라는 말만 보고 바로 로그인해서 추천을 눌렀습니다.",
+      "alex701": "네이티브 전환 후 유휴 메모리 절감 폭이 확실히 체감됩니다.",
+      "hutday": "WindTerm을 대체할 클라이언트를 오래 찾았는데 지금까지 써본 것 중 가장 만족스럽습니다. Star 눌렀습니다!",
+      "thexsx": "OxideTerm을 써보니 꽤 괜찮네요. 필요한 기능이 잘 갖춰져 있고 연결도 자주 끊기지 않습니다.",
+      "smilenceX": "설치해서 둘러보니 원하던 기능이 다 들어 있네요. Star 누르고 바로 써보는 중입니다."
+    }
+  },
+  "showcase": {
+    "menu": "메뉴",
+    "estimate": "64비트 환경 추정치 · 기본 스타일 ASCII 120열",
+    "workspace_title": "모든 세션을 하나의 창에서",
+    "workspace_desc": "한 탭에 최대 16분할로 SSH, 로컬 셸, SFTP, 노트를 함께 배치합니다. GPU 네이티브 렌더링으로 macOS 약 81 MB, Windows 약 24 MB의 가벼운 메모리를 유지합니다.",
+    "sftp_title": "도구 전환 없는 원격 파일 운영",
+    "sftp_desc": "기존 SSH 연결을 공유하는 듀얼 패널 SFTP. 패널 격리 sudo 승격, 외부 편집기 자동 업로드, 12비트 권한 편집을 지원합니다.",
+    "ide_title": "내장 원격 IDE",
+    "ide_desc": "원격 프로젝트와 Docker 컨테이너 파일을 Git 상태 및 충돌 보호와 함께 편집합니다.",
+    "forward_title": "포트 포워딩",
+    "forward_desc": "원격 수신 포트를 자동 탐지하고 로컬·원격·SOCKS5 터널을 시각적으로 관리합니다.",
+    "more_summary": "함께 제공: RDP/VNC/SPICE 플러그인, Claude Code / Codex용 ACP·MCP, --offline 모드, oxideterm CLI.",
+    "perf_title": "더 많은 세션, 더 적은 메모리",
+    "perf_desc": "GPUI 기반 GPU 네이티브 렌더링으로 Electron·WebView·GC 없이 동작합니다. 1.x 대비 74%–87% 낮은 유휴 메모리와 xterm.js 대비 8.2배 작은 스크롤백.",
+    "perf_tab_memory": "유휴 메모리 (−74% / −87%)",
+    "perf_tab_scrollback": "2천만 줄 스크롤백 (−87.8%)",
+    "import_title": "기존 호스트 목록을 그대로 가져오기",
+    "import_desc": "호스트, 그룹, 점프 호스트와 Match 및 ProxyJump 규칙을 가져오고 저장 전에 미리 볼 수 있습니다.",
+    "feat_01_title": "멀티 세션 및 분할 워크스페이스",
+    "feat_02_title": "SFTP 및 원격 파일 관리",
+    "feat_02_points": [
+      "sudoers 수정 없이 사용하는 패널 격리형 sudo SFTP 승격",
+      "우클릭 직접 편집 및 외부 편집기 저장 시 충돌 확인 후 자동 업로드",
+      "SetUID / SetGID / Sticky Bit 지원 12비트 권한 편집기 및 일괄 chmod"
+    ],
+    "feat_03_title": "원격 IDE 및 컨테이너 편집",
+    "feat_04_title": "포트 포워딩 및 네트워크",
+    "feat_05_title": "OxideSens 및 AI 에이전트",
+    "import_short": "호스트, 그룹, ProxyJump 경로를 저장 전 미리보기와 함께 그대로 옮깁니다.",
+    "import_expand_label": "지원하는 20개 이상 형식 모두 보기",
+    "community_title": "커뮤니티의 목소리",
+    "community_desc": "LINUX DO와 NodeSeek 공개 스레드에서 발췌했으며 원문 링크를 함께 제공합니다."
   }
 }

@@ -13,17 +13,20 @@
     "cta_docs": "ドキュメント",
     "cta_star": "GitHub",
     "workspace_alt": "SSH 端末、ローカルシェル、メモ、SFTP を並べた OxideTerm の4分割画面",
-    "stage_caption": "複合ワークスペース：SSH 端末、ローカルシェル、Markdown メモ、SFTP を1つのタブに配置"
+    "stage_caption": "複合ワークスペース：SSH 端末、ローカルシェル、Markdown メモ、SFTP を1つのタブに配置",
+    "definition": "現代のための高性能ターミナルエミュレータ＆SSHクライアント。より多くのセッション、より少ないメモリ。"
   },
   "stats": {
-    "memory_value": "81 / 24 MB",
-    "memory_label": "macOS / Windows の待機時メモリ（1.x 比で 74%–87% 削減）",
+    "memory_value": "81.3 / 23.5 MB",
+    "memory_label": "macOS・Windows アイドル時メモリ（1.x Tauri 比 74% / 87% 削減）",
     "binary_value": "60–95 MB",
     "binary_label": "Electron やシステム WebView を含まないネイティブパッケージ",
     "reconnect_value": "30 s",
     "reconnect_label": "猶予期間プローブにより、短時間の切断でも vim や htop を維持",
     "ssh_value": "russh",
-    "ssh_label": "OpenSSL・libssh2 不要の純 Rust 製 SSH スタック"
+    "ssh_label": "純 Rust 製 SSH スタック（耐量子 KEX・SM2/SM3/SM4 GMSSL 対応）",
+    "scrollback_value": "3.28 GiB",
+    "scrollback_label": "2,000 万行スクロールバック推定値（xterm.js の 26.82 GiB 比 −87.8%）"
   },
   "workbench": {
     "badge": "ワークベンチ",
@@ -71,7 +74,9 @@
       "OpenAI、Anthropic、Gemini、DeepSeek、Ollama および互換エンドポイントに対応",
       "端末出力やファイルをモデルへ送る前に認証情報・秘密鍵を自動でマスク",
       "外部 MCP サーバーを有効にすれば、ローカルの Claude Code や Codex が踏み台経由の接続を利用可能"
-    ]
+    ],
+    "tab_mixed": "ワークスペース",
+    "mixed_caption": "SSH、ローカルシェル、SFTP、ノートを 1 タブ最大 16 ペインで混在配置。"
   },
   "architecture": {
     "badge": "アーキテクチャ",
@@ -111,7 +116,7 @@
     "copy": "コマンドをコピー",
     "copied": "コピーしました",
     "macos": "macOS 13.0+",
-    "macos_note": "DMG から手動インストールして Gatekeeper にブロックされた場合：xattr -cr /Applications/OxideTerm.app",
+    "macos_note": "",
     "windows": "Windows",
     "windows_note": "Scoop は oxideterm CLI も PATH に追加します。手動 .exe で SmartScreen 警告が出た場合は「詳細情報 → 実行」を選択してください。",
     "linux": "Linux",
@@ -121,7 +126,9 @@
     "arm64": "ARM64",
     "x64": "x64",
     "get_latest": "最新リリースを取得",
-    "all_releases": "GitHub で全リリースとチェックサムを見る"
+    "all_releases": "GitHub で全リリースとチェックサムを見る",
+    "detected": "検出済み",
+    "notes_label": "インストール補足"
   },
   "faq": {
     "badge": "FAQ",
@@ -162,5 +169,120 @@
     "legal": "法的情報",
     "license_link": "GPL-3.0 ライセンス →",
     "built_with": "Astro 製 · Cloudflare で配信"
+  },
+  "nav": {
+    "proof": "実測値",
+    "gallery": "画面",
+    "specs": "仕様",
+    "features": "機能",
+    "import": "インポート",
+    "performance": "性能",
+    "community": "コミュニティ"
+  },
+  "sftp_ops": {
+    "title": "ツールを切り替えずに完結するリモートファイル運用",
+    "subtitle": "通常の SSH ユーザーで接続し、必要なペインだけ sudo SFTP 昇格。内蔵または好みの外部エディタで保存すると自動アップロードされ、そのまま権限変更まで完結します。",
+    "sudo_title": "ペイン単位の sudo SFTP 昇格",
+    "sudo_desc": "既存の SSH 接続を共有したまま、sudoers を変更せず必要なペインだけ root SFTP へ切り替え可能。通常 SFTP・AI・MCP・プラグインへ権限は継承されず、再接続時に自動復元もされません。",
+    "sudo_detail": "NOPASSWD 対応 · 一時パスワード · sftp-server 自動検出 / カスタム指定",
+    "edit_title": "直接編集と外部エディタ自動アップロード",
+    "edit_desc": "リモートファイルを右クリックして内蔵エディタ、または VS Code・Sublime Text・Notepad++ などの外部エディタで開けます。保存イベントを監視し、競合確認後に安全に書き戻します。",
+    "edit_detail": "アトミック保存対応 · 競合検出 · 切断時もローカル編集を保持",
+    "chmod_title": "12 ビット権限エディタと一括 chmod",
+    "chmod_desc": "所有者・グループ・その他の rwx に加え、SetUID・SetGID・Sticky Bit を 8 進数とリアルタイム同期。複数選択時は 3 状態チェックで意図しないビット変更を防ぎます。",
+    "chmod_detail": "0000–7777 同期 · 3 状態一括変更 · SFTP SETSTAT 監査ログ",
+    "also_label": "その他の標準機能：",
+    "also_items": "並列転送キュー · 帯域制限・一時停止/再開 · SCP フォールバック · FTP/FTPS · trzsz / ZMODEM · 内蔵プレビュー"
+  },
+  "migration": {
+    "title": "既存ホストをそのまま移行し、全プロトコルを一元管理",
+    "subtitle": "現在使っているツールから接続一覧を取り込み、ターミナル・転送・リモートデスクトップ・MCP 連携を 1 つのネイティブアプリに統合します。",
+    "import_title": "20 以上のクライアントと形式からインポート",
+    "import_desc": "ホスト、ポート、ユーザー、グループ、ProxyJump 構成を保持したまま移行できます。",
+    "ai_import_tag": "AI スマートインポート",
+    "import_security": "保存済み接続メタデータは ChaCha20-Poly1305 でローカル暗号化され、パスワードや API キーは OS キーチェーンに保管されます。",
+    "proto_title": "対応プロトコルとワークスペース機能",
+    "proto_shell_label": "シェル・ターミナル",
+    "proto_shell_items": "SSH (russh)、Mosh、Eternal Terminal (ET)、ローカルシェル、WSL、Docker コンテナシェル、tmux -CC、1 タブ最大 16 ペイン",
+    "proto_transfer_label": "ファイル転送",
+    "proto_transfer_items": "SFTP（sudo 昇格・12 ビット chmod・外部エディタ同期）、SCP フォールバック、FTP/FTPS、trzsz、ZMODEM、ローカルファイルマネージャ",
+    "proto_network_label": "ネットワーク・デスクトップ",
+    "proto_network_items": "ローカル (-L) / リモート (-R) / SOCKS5 (-D) 転送、X11、RDP / VNC / SPICE（プラグイン・SSH ゲートウェイ対応）、Serial、Telnet、BLE",
+    "proto_ai_label": "AI・MCP・プラグイン",
+    "proto_ai_items": "--offline 完全オフライン対応、BYOK OxideSens AI、Claude Code / Codex 向け ACP、取り消し可能な MCP、SKILL.md、3 層プラグイン"
+  },
+  "proof": {
+    "memory_title": "Tauri (1.x) からネイティブ GPUI (2.0) 移行後の macOS・Windows アイドル時メモリ比較。",
+    "memory_note": "Electron なし · WebView なし · GC なし · GPU ネイティブ描画。",
+    "scrollback_title": "20 ターミナル × 各 100 万行スクロールバック時の推定メモリ消費量。",
+    "scrollback_note": "56 B ヘッダ + 120 B 圧縮テキスト (176 B/行) 対 xterm.js 6.0 (1,440 B/行)。",
+    "probe_desc": "30 秒の猶予プローブにより瞬断後も vim や htop の状態を維持します。",
+    "russh_desc": "OpenSSL / libssh2 不要の純 Rust SSH。耐量子 KEX と SM2/SM3/SM4 (GMSSL) に対応。",
+    "offline_desc": "--offline で更新確認とマーケット通信を完全遮断。アカウント不要・テレメトリなし。"
+  },
+  "broadsheet": {
+    "agents_heading": "コーディング Agent・オフライン・設計",
+    "agents_sub": "必要なときは Agent と連携し、不要なときは完全オフラインで動作します。",
+    "acp_title": "ACP・取り消し可能な MCP・SKILL.md",
+    "acp_desc": "Claude Code や Codex は ACP で接続。MCP で開いている端末や踏み台先ホストを操作でき、権限はいつでも取り消せます。BYOK AI はデフォルトでオフです。",
+    "offline_title": "オフライン対応とローカル優先のセキュリティ",
+    "offline_desc": "パスワードや API キーは OS キーチェーンに保管し解放時にゼロ化。メタデータは ChaCha20-Poly1305、.oxide 出力は Argon2id (256 MB, 4 回) で暗号化します。",
+    "multiplex_title": "単一接続多重化 (NodeRouter)",
+    "multiplex_desc": "端末・SFTP・ポート転送・内蔵 IDE が 1 本の認証済み SSH 接続を共有。多段 ProxyJump と TOTP もノードに紐付きます。",
+    "plugins_title": "3 層プラグインと 11 言語",
+    "plugins_desc": "Manifest・Wasmtime WASM サンドボックス・独立プロセスプラグイン (RDP/VNC/SPICE・FIDO 含む) を有効化前に権限確認できます。"
+  },
+  "reviews": {
+    "title": "コミュニティの声",
+    "credit": "中国語から翻訳 · LINUX DO / NodeSeek",
+    "quotes": {
+      "626": "いろいろ試してきましたが、これは ssh-config を読み込むだけですぐに使えました。今の設定がそのまま通ります。",
+      "sysz": "長く使っています。OxideTerm がとても使いやすいので、もうほかの SSH ターミナルを試す気にもなりません。",
+      "geek": "すごい。メモリ消費が少なくて動きも滑らか。だからネイティブアプリが好きなんです。",
+      "fscarmen": "とても使いやすく、継続的に改善されているのが一番いい。FinalShell と WindTerm から乗り換えました。",
+      "leeechsh": "ずっと OxideTerm を使っています。最近見つけた GPUI プレビュー版は驚くほど滑らかでした。今後の改善も楽しみです。",
+      "xmlys": "オープンソースを応援しています。コンテナ内のファイルを GUI から直接編集できるのが便利です。",
+      "Leon6868": "GPUI でここまで滑らかなアニメーションが動くとは。全体のメモリも 80MB 前後に収まっていて、実に丁寧に作られています。",
+      "jrerrq": "Electron ではなくネイティブ Windows 実装ですね。数十 MB のメモリ消費は Xshell に匹敵します。",
+      "liuliuliuliu": "何はともあれ、WebView と Electron を手放したソフトは全力で応援したいです。",
+      "Nanase": "「Electron ゼロ」の文字を見て、思わずログインしていいねを押しました。",
+      "alex701": "ネイティブ化によるアイドル時メモリの削減幅がしっかりしています。",
+      "hutday": "WindTerm の代わりをずっと探していましたが、今のところ一番快適です。Star しました！",
+      "thexsx": "OxideTerm を試してみましたがとても良いです。機能が揃っていて、接続も頻繁に切れません。",
+      "smilenceX": "ダウンロードして一通り見ましたが、欲しい機能が全部揃っていました。Star して試用中です。"
+    }
+  },
+  "showcase": {
+    "menu": "メニュー",
+    "estimate": "64 ビット環境での試算 · 標準書式の ASCII 120 列",
+    "workspace_title": "すべてのセッションをひとつのウィンドウで",
+    "workspace_desc": "1 タブ最大 16 ペインで SSH・ローカルシェル・SFTP・ノートを混在配置。GPU ネイティブ描画で macOS 約 81 MB・Windows 約 24 MB の軽量動作。",
+    "sftp_title": "ツールを切り替えずに完結する SFTP 運用",
+    "sftp_desc": "接続中の SSH を共有する 2 ペイン SFTP。ペイン単位の sudo 昇格、外部エディタ自動アップロード、12 ビット権限編集に対応。",
+    "ide_title": "内蔵リモート IDE",
+    "ide_desc": "リモートプロジェクトや Docker コンテナ内ファイルを Git 状態付きで安全に編集。",
+    "forward_title": "ポート転送",
+    "forward_desc": "サーバーの待受ポートを自動検出し、ローカル・リモート・SOCKS5 トンネルを視覚的に管理。",
+    "more_summary": "その他：RDP/VNC/SPICE プラグイン、Claude Code / Codex 向け ACP・MCP、--offline、oxideterm CLI。",
+    "perf_title": "より多くのセッション、より少ないメモリ",
+    "perf_desc": "GPUI による GPU ネイティブ描画（Electron・WebView・GC なし）。1.x 比 74%〜87% 少ないアイドルメモリと、xterm.js の 1/8.2 のスクロールバック容量。",
+    "perf_tab_memory": "アイドルメモリ (−74% / −87%)",
+    "perf_tab_scrollback": "2,000 万行履歴 (−87.8%)",
+    "import_title": "既存のホストをそのまま移行",
+    "import_desc": "ホストやグループ、踏み台の設定をまとめて移行。Match と ProxyJump に対応し、保存前に内容を確認できます。",
+    "feat_01_title": "マルチセッション＆分割ワークスペース",
+    "feat_02_title": "SFTP とリモートファイル管理",
+    "feat_02_points": [
+      "sudoers を変更せずに使えるペイン単位の sudo SFTP 昇格",
+      "右クリック直接編集・外部エディタ保存時の自動アップロードと競合確認",
+      "SetUID / SetGID / Sticky Bit 対応の 12 ビット権限エディタと一括 chmod"
+    ],
+    "feat_03_title": "リモート IDE とコンテナ編集",
+    "feat_04_title": "ポート転送とネットワーク",
+    "feat_05_title": "OxideSens と AI エージェント",
+    "import_short": "ホスト・グループ・ProxyJump 構成を保存前プレビュー付きでそのまま移行できます。",
+    "import_expand_label": "20 以上の対応形式をすべて表示",
+    "community_title": "コミュニティの声",
+    "community_desc": "LINUX DO と NodeSeek の公開スレッドより抜粋（元スレッドへのリンク付き）。"
   }
 }

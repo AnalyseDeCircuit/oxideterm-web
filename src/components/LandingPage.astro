@@ -1,13 +1,11 @@
 ---
 import type { LangKey } from "@/i18n";
+import { t } from "@/i18n";
 import Landing from "@/layouts/Landing.astro";
 import Hero from "@/components/Hero.astro";
-import StatsBanner from "@/components/StatsBanner.astro";
-import WorkbenchShowcase from "@/components/WorkbenchShowcase.astro";
-import ArchitectureSection from "@/components/ArchitectureSection.astro";
-import CliSection from "@/components/CliSection.astro";
+import ShowcaseSection from "@/components/ShowcaseSection.astro";
+import CommunitySection from "@/components/CommunitySection.astro";
 import DownloadSection from "@/components/DownloadSection.astro";
-import FaqSection from "@/components/FaqSection.astro";
 import Footer from "@/components/Footer.astro";
 
 interface Props {
@@ -15,15 +13,36 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const i = t(lang);
+
+const chapters = [
+  { id: "top", num: "00", label: "OxideTerm" },
+  { id: "features", num: "01", label: i.nav.features },
+  { id: "import", num: "02", label: i.nav.import },
+  { id: "performance", num: "03", label: i.nav.performance },
+  { id: "community", num: "04", label: i.nav.community },
+  { id: "download", num: "05", label: i.hero.cta_download },
+];
 ---
 
 <Landing lang={lang}>
+  <nav class="ox-rail" aria-label="Sections">
+    {chapters.map((ch, idx) => (
+      <a
+        href={`#${ch.id}`}
+        class:list={["ox-rail__dot", idx === 0 && "is-active"]}
+        data-rail-section={ch.id}
+        aria-label={ch.label}
+      >
+        <span class="ox-rail__label">{ch.label}</span>
+        <span class="ox-rail__pip" aria-hidden="true" />
+      </a>
+    ))}
+  </nav>
+
   <Hero lang={lang} />
-  <StatsBanner lang={lang} />
-  <WorkbenchShowcase lang={lang} />
-  <ArchitectureSection lang={lang} />
-  <CliSection lang={lang} />
+  <ShowcaseSection lang={lang} />
+  <CommunitySection lang={lang} />
   <DownloadSection lang={lang} />
-  <FaqSection lang={lang} />
   <Footer lang={lang} />
 </Landing>

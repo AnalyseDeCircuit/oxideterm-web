@@ -10,8 +10,8 @@ interface Props {
 const { lang } = Astro.props;
 const i = t(lang);
 
-const accent = "var(--ot-accent)";
-const s = { size: 18, stroke: accent };
+const accent = "var(--ox-orange)";
+const s = { size: 18, stroke: accent, strokeWidth: 1.8 };
 const sections = [
   { icon: icon("globe", s), title: i.legal.network_title, desc: i.legal.network_desc },
   { icon: icon("bot", s), title: i.legal.ai_title, desc: i.legal.ai_desc },
@@ -20,41 +20,30 @@ const sections = [
 ];
 ---
 
-<section class="site-section legal-ledger">
-  <div class="section-shell section-shell--reading">
-    <p class="section-head__label">
-      {i.legal.badge}
-    </p>
-    <div class="legal-ledger__title">
-      <span aria-hidden="true" set:html={icon("shieldCheck", { size: 22, stroke: accent })} />
-      <h2>
-        {i.legal.title}
-      </h2>
-    </div>
-    <p class="legal-ledger__subtitle">
-      {i.legal.subtitle}
-    </p>
+<section class="ox-band">
+  <div class="ox-frame">
+    <div class="legal-ledger__wrap">
+      <div class="legal-ledger__title">
+        <span aria-hidden="true" set:html={icon("shieldCheck", { size: 22, stroke: accent })} />
+        <h2>{i.legal.title}</h2>
+      </div>
+      <p class="legal-ledger__subtitle">{i.legal.subtitle}</p>
 
-    <div class="legal-ledger__items">
-      {sections.map((section) => (
-        <div class="legal-ledger__item">
-          <div class="legal-ledger__item-inner">
-            <span aria-hidden="true" set:html={section.icon} />
-            <div>
-              <h3>
-                {section.title}
-              </h3>
-              <p>
-                {section.desc}
-              </p>
+      <div class="legal-ledger__items">
+        {sections.map((section) => (
+          <div class="legal-ledger__item">
+            <div class="legal-ledger__item-inner">
+              <span aria-hidden="true" set:html={section.icon} />
+              <div>
+                <h3>{section.title}</h3>
+                <p>{section.desc}</p>
+              </div>
             </div>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
 
-    <p class="legal-ledger__disclaimer">
-      {i.legal.disclaimer}
-    </p>
+      <p class="legal-ledger__disclaimer">{i.legal.disclaimer}</p>
+    </div>
   </div>
 </section>

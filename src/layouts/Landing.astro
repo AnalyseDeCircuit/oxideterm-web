@@ -1,7 +1,9 @@
 ---
-import "@/styles/global.css";
+import "@/styles/landing.css";
 import type { LangKey } from "@/i18n";
 import { t, languages, langPath, docsPath } from "@/i18n";
+import { getGitHubStars } from "@/consts";
+import { icon } from "@/lib/icons";
 
 interface Props {
   lang: LangKey;
@@ -9,6 +11,9 @@ interface Props {
 
 const { lang } = Astro.props;
 const i = t(lang);
+const stars = await getGitHubStars();
+const currentLangLabel = languages.find((l) => l.key === lang)?.label ?? "English";
+const homeBase = langPath(lang);
 ---
 
 <!doctype html>
@@ -18,49 +23,68 @@ const i = t(lang);
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{i.meta.title}</title>
     <meta name="description" content={i.meta.description} />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <link rel="icon" type="image/png" href="/images/app-icon.png" />
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <meta property="og:title" content={i.meta.title} />
     <meta property="og:description" content={i.meta.description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`https://oxideterm.app${langPath(lang)}`} />
-    <meta property="og:image" content="https://oxideterm.app/images/og-image.png" />
+    <meta property="og:url" content={`https://oxideterm.app${homeBase}`} />
+    <meta property="og:image" content="https://oxideterm.app/images/screenshots/workspace.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body class="site-body">
-    <!-- The edge-aligned navigation matches the small set of real destinations. -->
-    <nav class="site-nav">
-      <div class="site-nav__inner">
-        <a href={langPath(lang)} class="site-wordmark">
-          <span>Oxide</span><span class="site-wordmark__signal">Term</span>
+  <body class="ox-body">
+    <header class="ox-nav" id="ox-nav">
+      <div class="ox-nav__inner">
+        <a href={homeBase} class="ox-brand">
+          <span class="ox-brand__mark" aria-hidden="true">
+            <svg width="18" height="22" viewBox="176 150 160 212" fill="currentColor">
+              <path d="M179 187.5L212 154H298.5L303.2 158.7L275.3 196.2H235L222.2 209V220.6L179 195.8Z" />
+              <path d="M312.5 168L332 187.5V306.5L288.8 281.5V209L283.2 203.2Z" />
+              <path d="M332 317.8V325.5L299 359H215.2L243.5 316.2H276.4L288.8 303.8V293Z" />
+              <path d="M179 207L222.2 231.8V304L233 314.8L204.2 350.5L179 325.3Z" />
+            </svg>
+          </span>
+          <span>OxideTerm</span>
         </a>
 
-        <div class="site-nav__links">
-          <a href={docsPath(lang)} class="site-nav__link">{i.footer.docs}</a>
-          <a href="https://github.com/AnalyseDeCircuit/oxideterm" class="site-nav__link">GitHub</a>
+        <nav class="ox-nav__center" aria-label="Primary">
+          <a href={`${homeBase}#features`} class="ox-nav__link" data-nav-section="features">{i.nav.features}</a>
+          <a href={`${homeBase}#import`} class="ox-nav__link" data-nav-section="import">{i.nav.import}</a>
+          <a href={`${homeBase}#performance`} class="ox-nav__link" data-nav-section="performance">{i.nav.performance}</a>
+          <a href={`${homeBase}#community`} class="ox-nav__link" data-nav-section="community">{i.nav.community}</a>
+          <a href={docsPath(lang)} class="ox-nav__link">{i.footer.docs}</a>
+        </nav>
 
-          <div class="site-language" id="lang-selector">
+        <div class="ox-nav__actions">
+          <a href="https://github.com/AnalyseDeCircuit/oxideterm" class="ox-nav__gh">
+            <span>GitHub</span>
+            {stars && <span class="ox-nav__stars">{stars}</span>}
+          </a>
+
+          <div class="ox-lang" id="lang-selector">
             <button
+              type="button"
               id="lang-btn"
-              class="site-language__trigger"
+              class="ox-lang__btn"
               aria-label={i.footer.language}
               aria-expanded="false"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span aria-hidden="true" set:html={icon("globe", { size: 14, strokeWidth: 1.7 })} />
+              <span>{currentLangLabel}</span>
+              <span aria-hidden="true" set:html={icon("chevronDown", { size: 12, strokeWidth: 1.8 })} />
             </button>
-            <div id="lang-menu" class="site-language__menu hidden">
+            <div id="lang-menu" class="ox-lang__menu ox-hidden">
               {languages.map((language) => (
                 <a
                   href={langPath(language.key)}
-                  class:list={[
-                    "site-language__option",
-                    language.key === lang && "site-language__option--active",
-                  ]}
+                  class:list={["ox-lang__opt", language.key === lang && "is-active"]}
                 >
                   {language.label}
                 </a>
@@ -68,43 +92,62 @@ const i = t(lang);
             </div>
           </div>
 
-          <a href={`${langPath(lang)}#download`} class="site-nav__cta">{i.hero.cta_download}</a>
+          <a href={`${homeBase}#download`} class="ox-nav__cta">
+            {i.hero.cta_download}
+          </a>
         </div>
 
         <button
+          type="button"
           id="mobile-menu-btn"
-          class="site-nav__menu-button"
-          aria-label="Menu"
+          class="ox-nav__menu-btn"
+          aria-label={i.showcase.menu}
+          aria-controls="mobile-menu"
           aria-expanded="false"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+          <span aria-hidden="true" set:html={icon("menu", { size: 18, strokeWidth: 1.8 })} />
         </button>
       </div>
+      <div class="ox-scroll-bar" aria-hidden="true">
+        <span class="ox-scroll-bar__fill" id="ox-scroll-progress" />
+      </div>
 
-      <div id="mobile-menu" class="site-mobile-nav hidden">
-        <div class="site-mobile-nav__inner">
-          <a href={docsPath(lang)} class="site-mobile-nav__link">{i.footer.docs}</a>
-          <a href="https://github.com/AnalyseDeCircuit/oxideterm" class="site-mobile-nav__link">GitHub</a>
-          <details class="site-mobile-nav__languages">
-            <summary>{i.footer.language}</summary>
-            <div class="site-mobile-nav__language-list">
+      <div id="mobile-menu" class="ox-mobile-nav ox-hidden">
+        <div class="ox-mobile-nav__inner">
+          <a href={`${homeBase}#features`} class="ox-mobile-nav__link">{i.nav.features}</a>
+          <a href={`${homeBase}#import`} class="ox-mobile-nav__link">{i.nav.import}</a>
+          <a href={`${homeBase}#performance`} class="ox-mobile-nav__link">{i.nav.performance}</a>
+          <a href={`${homeBase}#community`} class="ox-mobile-nav__link">{i.nav.community}</a>
+          <a href={docsPath(lang)} class="ox-mobile-nav__link">{i.footer.docs}</a>
+          <a href="https://github.com/AnalyseDeCircuit/oxideterm/releases" class="ox-mobile-nav__link">
+            {i.footer.releases}
+          </a>
+          <a href="https://github.com/AnalyseDeCircuit/oxideterm" class="ox-mobile-nav__link">
+            GitHub{stars ? ` · ${stars}` : ""}
+          </a>
+          <details class="ox-mobile-nav__langs">
+            <summary>{i.footer.language} ({currentLangLabel})</summary>
+            <div class="ox-mobile-nav__lang-grid">
               {languages.map((language) => (
                 <a
                   href={langPath(language.key)}
-                  class:list={[
-                    "site-mobile-nav__link",
-                    language.key === lang && "site-mobile-nav__link--active",
-                  ]}
+                  class:list={["ox-mobile-nav__link", language.key === lang && "is-active"]}
                 >
                   {language.label}
                 </a>
               ))}
             </div>
           </details>
-          <a href={`${langPath(lang)}#download`} class="site-nav__cta">{i.hero.cta_download}</a>
+          <a href={`${homeBase}#download`} class="ox-btn ox-btn--orange" style="margin-top:0.75rem;">
+            {i.hero.cta_download}
+          </a>
         </div>
       </div>
-    </nav>
+    </header>
+
+    <main class="ox-main">
+      <slot />
+    </main>
 
     <script>
       const mobileButton = document.getElementById("mobile-menu-btn");
@@ -112,25 +155,144 @@ const i = t(lang);
       const languageButton = document.getElementById("lang-btn");
       const languageMenu = document.getElementById("lang-menu");
 
-      mobileButton?.addEventListener("click", () => {
-        const nowHidden = mobileMenu?.classList.toggle("hidden") ?? true;
-        mobileButton.setAttribute("aria-expanded", String(!nowHidden));
+      mobileButton?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isHidden = mobileMenu?.classList.toggle("ox-hidden") ?? true;
+        mobileButton.setAttribute("aria-expanded", String(!isHidden));
+      });
+
+      mobileMenu?.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.add("ox-hidden");
+          mobileButton?.setAttribute("aria-expanded", "false");
+        });
       });
 
       languageButton?.addEventListener("click", (event) => {
         event.stopPropagation();
-        const nowHidden = languageMenu?.classList.toggle("hidden") ?? true;
-        languageButton.setAttribute("aria-expanded", String(!nowHidden));
+        const isHidden = languageMenu?.classList.toggle("ox-hidden") ?? true;
+        languageButton.setAttribute("aria-expanded", String(!isHidden));
       });
 
-      document.addEventListener("click", () => {
-        languageMenu?.classList.add("hidden");
-        languageButton?.setAttribute("aria-expanded", "false");
+      document.addEventListener("click", (event) => {
+        const target = event.target as Node | null;
+        if (languageMenu && !languageMenu.contains(target) && !languageButton?.contains(target)) {
+          languageMenu.classList.add("ox-hidden");
+          languageButton?.setAttribute("aria-expanded", "false");
+        }
+        if (mobileMenu && !mobileMenu.contains(target) && !mobileButton?.contains(target)) {
+          mobileMenu.classList.add("ox-hidden");
+          mobileButton?.setAttribute("aria-expanded", "false");
+        }
       });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          languageMenu?.classList.add("ox-hidden");
+          languageButton?.setAttribute("aria-expanded", "false");
+          mobileMenu?.classList.add("ox-hidden");
+          mobileButton?.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      // Scroll progress bar, scroll-reactive header, active chapter tracking, damped reveals, and hero parallax
+      const navHeader = document.getElementById("ox-nav");
+      const progressEl = document.getElementById("ox-scroll-progress");
+      const heroEmblem = document.querySelector<HTMLElement>("[data-hero-emblem]");
+      const heroProtocols = document.querySelector<HTMLElement>("[data-hero-protocols]");
+      const pageSections = Array.from(document.querySelectorAll<HTMLElement>("[data-ox-page]"));
+      const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]"));
+      const railDots = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-rail-section]"));
+      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const setActiveSection = (id: string) => {
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-current", link.dataset.navSection === id);
+        });
+        railDots.forEach((dot) => {
+          const active = dot.dataset.railSection === id;
+          dot.classList.toggle("is-active", active);
+          if (active) {
+            dot.setAttribute("aria-current", "location");
+          } else {
+            dot.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      const reveals = Array.from(document.querySelectorAll<HTMLElement>(".ox-reveal"));
+      if (reveals.length > 0) {
+        if (prefersReduced || !("IntersectionObserver" in window)) {
+          reveals.forEach((el) => el.classList.add("is-visible"));
+        } else {
+          const revealObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  revealObserver.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.14, rootMargin: "0px 0px -6% 0px" },
+          );
+          reveals.forEach((el) => revealObserver.observe(el));
+        }
+      }
+
+      let scrollTicking = false;
+      const updateScrollUi = () => {
+        scrollTicking = false;
+        const scrollY = window.scrollY;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
+
+        if (navHeader) {
+          navHeader.classList.toggle("is-scrolled", scrollY > 14);
+        }
+
+        if (progressEl) {
+          progressEl.style.transform = `scaleX(${ratio})`;
+        }
+
+        if (!prefersReduced && window.matchMedia("(min-width: 62rem)").matches) {
+          const heroRange = Math.max(1, window.innerHeight);
+          const heroProgress = Math.max(0, Math.min(1, scrollY / heroRange));
+          if (heroEmblem) {
+            const dy = heroProgress * 32;
+            const sc = 1 - heroProgress * 0.045;
+            heroEmblem.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+          }
+          if (heroProtocols) {
+            const dy = heroProgress * 14;
+            heroProtocols.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+          }
+        }
+
+        if (pageSections.length > 0) {
+          const probe = window.innerHeight * 0.36;
+          let activeId = pageSections[0].dataset.oxPage ?? "top";
+          for (const sec of pageSections) {
+            const rect = sec.getBoundingClientRect();
+            if (rect.top <= probe) {
+              activeId = sec.dataset.oxPage ?? activeId;
+            }
+          }
+          setActiveSection(activeId);
+        }
+      };
+
+      updateScrollUi();
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollUi);
+          }
+        },
+        { passive: true },
+      );
     </script>
-
-    <main class="site-main">
-      <slot />
-    </main>
   </body>
 </html>

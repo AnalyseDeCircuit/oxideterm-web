@@ -9,160 +9,315 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const i = t(lang);
-const d = i.download;
+const d = t(lang).download;
 const release = await getStableRelease();
 
-const copyIcon = icon("copy", { size: 15 });
-const checkIcon = icon("check", { size: 15 });
+const copyIcon = icon("copy", { size: 13, strokeWidth: 1.8 });
+const checkIcon = icon("check", { size: 13, strokeWidth: 2 });
+const chevronIcon = icon("chevronDown", { size: 14, strokeWidth: 1.8 });
 
-const platforms = [
+interface ArchGroup {
+  id: string;
+  label: string;
+  items: { label: string; suffix: string }[];
+}
+
+interface PlatformSpec {
+  id: "macos" | "windows" | "linux";
+  name: string;
+  icon: string;
+  commands: string[];
+  note: string;
+  archGroups: ArchGroup[];
+}
+
+const platforms: PlatformSpec[] = [
   {
     id: "macos",
     name: d.macos,
-    icon: filledIcon("apple", { size: 22 }),
-    commands: ["brew install --cask AnalyseDeCircuit/tap/oxideterm"],
-    note: d.macos_note,
-    format: "DMG",
-    variants: [
-      { label: d.apple_silicon, suffix: "macos_arm64.dmg" },
-      { label: d.intel, suffix: "macos_x64.dmg" },
+    icon: filledIcon("apple", { size: 17 }),
+    commands: ["brew install --cask oxideterm"],
+    note: "",
+    archGroups: [
+      {
+        id: "arm64",
+        label: d.apple_silicon,
+        items: [{ label: "DMG", suffix: "macos_arm64.dmg" }],
+      },
+      {
+        id: "x64",
+        label: d.intel,
+        items: [{ label: "DMG", suffix: "macos_x64.dmg" }],
+      },
     ],
   },
   {
     id: "windows",
     name: d.windows,
-    icon: filledIcon("windows", { size: 22 }),
-    commands: ["scoop bucket add extras\nscoop install oxideterm"],
+    icon: filledIcon("windows", { size: 16 }),
+    commands: [
+      "winget install AnalyseDeCircuit.OxideTerm",
+      "scoop bucket add extras\nscoop install oxideterm",
+    ],
     note: d.windows_note,
-    format: "EXE",
-    variants: [
-      { label: d.x64, suffix: "windows_x64-setup.exe" },
-      { label: d.arm64, suffix: "windows_arm64-setup.exe" },
+    archGroups: [
+      {
+        id: "x64",
+        label: d.x64,
+        items: [
+          { label: ".exe", suffix: "windows_x64-setup.exe" },
+          { label: "Portable (.zip)", suffix: "windows_x64_portable.zip" },
+        ],
+      },
+      {
+        id: "arm64",
+        label: d.arm64,
+        items: [
+          { label: ".exe", suffix: "windows_arm64-setup.exe" },
+          { label: "Portable (.zip)", suffix: "windows_arm64_portable.zip" },
+        ],
+      },
     ],
   },
   {
     id: "linux",
     name: d.linux,
-    icon: filledIcon("linux", { size: 22 }),
+    icon: filledIcon("linux", { size: 17 }),
     commands: [
       "yay -S oxideterm-bin",
       "nix run github:AnalyseDeCircuit/oxideterm",
     ],
     note: d.linux_note,
-    format: "AppImage",
-    variants: [
-      { label: d.x64, suffix: "linux_x64.AppImage" },
-      { label: d.arm64, suffix: "linux_arm64.AppImage" },
+    archGroups: [
+      {
+        id: "x64",
+        label: d.x64,
+        items: [
+          { label: ".deb", suffix: "linux_x64.deb" },
+          { label: ".rpm", suffix: "linux_x64.rpm" },
+          { label: "AppImage", suffix: "linux_x64.AppImage" },
+          { label: ".tar.gz", suffix: "linux_x64_portable.tar.gz" },
+        ],
+      },
+      {
+        id: "arm64",
+        label: d.arm64,
+        items: [
+          { label: ".deb", suffix: "linux_arm64.deb" },
+          { label: ".rpm", suffix: "linux_arm64.rpm" },
+          { label: "AppImage", suffix: "linux_arm64.AppImage" },
+          { label: ".tar.gz", suffix: "linux_arm64_portable.tar.gz" },
+        ],
+      },
+      {
+        id: "riscv64",
+        label: "RISC-V",
+        items: [
+          { label: ".deb", suffix: "linux_riscv64.deb" },
+          { label: ".rpm", suffix: "linux_riscv64.rpm" },
+          { label: ".tar.gz", suffix: "linux_riscv64_portable.tar.gz" },
+        ],
+      },
+      {
+        id: "loong64",
+        label: "LoongArch",
+        items: [
+          { label: ".deb", suffix: "linux_loong64.deb" },
+          { label: ".rpm", suffix: "linux_loong64.rpm" },
+          { label: ".tar.gz", suffix: "linux_loong64_portable.tar.gz" },
+        ],
+      },
     ],
   },
 ];
 
-const resolved = platforms.map(({ variants, ...platform }) => {
-  const available = release
-    ? variants.flatMap(({ label, suffix }) => {
-        const filename = `OxideTerm_${release.version}_${suffix}`;
-        return release.assets.has(filename)
-          ? [{ label, url: `${releasesUrl}/download/${release.tag}/${filename}` }]
-          : [];
-      })
-    : [];
-  return { ...platform, variants: available };
+const resolved = platforms.map(({ archGroups, ...platform }) => {
+  const groups = archGroups
+    .map((group) => ({
+      ...group,
+      items: release
+        ? group.items.flatMap(({ label, suffix }) => {
+            const filename = `OxideTerm_${release.version}_${suffix}`;
+            return release.assets.has(filename)
+              ? [{ label, url: `${releasesUrl}/download/${release.tag}/${filename}` }]
+              : [];
+          })
+        : [],
+    }))
+    .filter((group) => group.items.length > 0);
+  return { ...platform, archGroups: groups };
 });
 
-const hasDirectAssets = resolved.some((p) => p.variants.length > 0);
+const hasDirectAssets = resolved.some((p) => p.archGroups.length > 0);
 ---
 
-<section id="download" class="site-section download-workbench">
-  <div class="section-shell">
-    <div class="section-head section-head--compact">
-      <p class="section-head__label">{d.badge}</p>
-      <h2>{d.title}</h2>
-      <p>{d.subtitle}{release && hasDirectAssets && ` · ${release.tag}`}</p>
-      <p class="download-workbench__requirements">{d.requirements}</p>
-    </div>
+<section id="download" data-ox-page="download" class="ox-band ox-band--tint">
+  <div class="ox-frame">
+    <div class="ox-download-wrap">
+      <div class="ox-download-head ox-reveal">
+        <h2>{d.title}</h2>
+        <div class="ox-download-sub">
+          <span>{d.subtitle}</span>
+          {release && <span class="ox-version-pill">{release.tag}</span>}
+        </div>
+      </div>
 
-    <div class="download-workbench__grid">
-      {resolved.map((platform) => (
-        <article class="download-workbench__platform">
-          <div class="download-workbench__head">
-            <span class="download-workbench__icon" aria-hidden="true" set:html={platform.icon} />
-            <h3>{platform.name}</h3>
-          </div>
+      <div class="ox-download-grid ox-reveal ox-reveal--delay">
+        {resolved.map((platform) => (
+          <article class="ox-platform" data-os-card={platform.id}>
+            <div class="ox-platform__head">
+              <div class="ox-platform__title-wrap">
+                <span aria-hidden="true" set:html={platform.icon} />
+                <h3>{platform.name}</h3>
+              </div>
+              <span class="ox-platform__detected">{d.detected}</span>
+            </div>
 
-          <div class="download-workbench__block">
-            <span class="download-workbench__sublabel">{d.pkg_label}</span>
-            <div class="download-workbench__cmds">
+            {platform.archGroups.length > 0 && (
+              <div class="ox-arch-picker" data-arch-picker>
+                <div
+                  class="ox-arch-tabs"
+                  style={`--arch-cols: ${platform.archGroups.length};`}
+                  role="tablist"
+                  aria-label={`${platform.name} architecture`}
+                >
+                  {platform.archGroups.map((group, gIdx) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      class="ox-arch-tab"
+                      aria-selected={gIdx === 0 ? "true" : "false"}
+                      data-arch-tab={group.id}
+                    >
+                      {group.label}
+                    </button>
+                  ))}
+                </div>
+
+                {platform.archGroups.map((group, gIdx) => (
+                  <div
+                    class:list={[
+                      "ox-platform__variants",
+                      group.items.length === 1 && "ox-platform__variants--one",
+                      group.items.length === 3 && "ox-platform__variants--three",
+                      gIdx !== 0 && "ox-hidden",
+                    ]}
+                    data-arch-panel={group.id}
+                  >
+                    {group.items.map((item, vIdx) => (
+                      <a
+                        href={item.url}
+                        class:list={["ox-btn ox-btn--sm", vIdx === 0 ? "ox-btn--ink" : "ox-btn--quiet"]}
+                        aria-label={`${platform.name} · ${group.label} · ${item.label}`}
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div class="ox-platform__cmds">
               {platform.commands.map((cmd) => (
-                <div class="pkg-snippet">
+                <div class="ox-snippet">
                   <pre><code>{cmd}</code></pre>
                   <button
                     type="button"
-                    class="pkg-snippet__copy"
+                    class="ox-snippet__copy"
                     data-copy-cmd={cmd}
                     data-label-copy={d.copy}
                     data-label-copied={d.copied}
                     aria-label={d.copy}
                   >
-                    <span class="pkg-snippet__icon pkg-snippet__icon--copy" aria-hidden="true" set:html={copyIcon} />
-                    <span class="pkg-snippet__icon pkg-snippet__icon--check hidden" aria-hidden="true" set:html={checkIcon} />
+                    <span class="ic-copy" aria-hidden="true" set:html={copyIcon} />
+                    <span class="ic-ok ox-hidden" aria-hidden="true" set:html={checkIcon} />
                   </button>
                 </div>
               ))}
             </div>
-          </div>
 
-          {platform.variants.length > 0 && (
-            <div class="download-workbench__block">
-              <span class="download-workbench__sublabel">{d.installer_label}</span>
-              <div class="download-workbench__variants">
-                {platform.variants.map((v) => (
-                  <a
-                    href={v.url}
-                    class="platform-btn"
-                    aria-label={`${platform.name} · ${v.label} · ${platform.format}`}
-                  >
-                    {v.label} · {platform.format}
-                  </a>
-                ))}
-              </div>
-            </div>
-          )}
+            {platform.note && (
+              <details class="ox-platform__note">
+                <summary>
+                  <span>{d.notes_label}</span>
+                  <span aria-hidden="true" set:html={chevronIcon} />
+                </summary>
+                <p>{platform.note}</p>
+              </details>
+            )}
+          </article>
+        ))}
+      </div>
 
-          <p class="download-workbench__note">{platform.note}</p>
-        </article>
-      ))}
+      <div class="ox-download-foot">
+        <span>{d.requirements}</span>
+        <div class="ox-download-foot__links">
+          <a
+            href="https://github.com/AnalyseDeCircuit/OxideTerm-mobile"
+            class="ox-text-link"
+          >
+            OxideTerm Mobile (iOS &amp; Android) →
+          </a>
+          <a
+            href={release && hasDirectAssets ? `${releasesUrl}/tag/${release.tag}` : `${releasesUrl}/latest`}
+            class="ox-text-link"
+          >
+            {d.all_releases} →
+          </a>
+        </div>
+      </div>
     </div>
-
-    <a
-      href={hasDirectAssets ? releasesUrl : `${releasesUrl}/latest`}
-      class="download-workbench__all-releases"
-    >
-      {hasDirectAssets ? d.all_releases : d.get_latest} →
-    </a>
   </div>
 </section>
 
 <script>
+  import { downloadPlatform } from "@/lib/download-platform";
+
+  const os = downloadPlatform(navigator);
+  const heroLabel = document.getElementById("hero-download-label");
+
+  if (os) {
+    if (heroLabel && !heroLabel.textContent?.includes(os)) {
+      heroLabel.textContent = `${heroLabel.textContent} · ${os}`;
+    }
+    const card = document.querySelector(`[data-os-card="${os.toLowerCase()}"]`);
+    card?.classList.add("is-detected");
+  }
+
+  // Per-platform architecture switcher (macOS / Windows / Linux)
+  document.querySelectorAll<HTMLElement>("[data-arch-picker]").forEach((picker) => {
+    const tabs = Array.from(picker.querySelectorAll<HTMLButtonElement>("[data-arch-tab]"));
+    const panels = Array.from(picker.querySelectorAll<HTMLElement>("[data-arch-panel]"));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const arch = tab.dataset.archTab;
+        if (!arch) return;
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.archTab === arch)));
+        panels.forEach((p) => p.classList.toggle("ox-hidden", p.dataset.archPanel !== arch));
+      });
+    });
+  });
+
   document.querySelectorAll<HTMLButtonElement>("[data-copy-cmd]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const text = btn.dataset.copyCmd;
-      if (!text) return;
-      try {
-        await navigator.clipboard.writeText(text);
-        const copyEl = btn.querySelector(".pkg-snippet__icon--copy");
-        const checkEl = btn.querySelector(".pkg-snippet__icon--check");
-        copyEl?.classList.add("hidden");
-        checkEl?.classList.remove("hidden");
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    btn.addEventListener("click", () => {
+      const cmd = btn.dataset.copyCmd;
+      if (!cmd) return;
+      navigator.clipboard?.writeText(cmd).then(() => {
+        const icCopy = btn.querySelector(".ic-copy");
+        const icOk = btn.querySelector(".ic-ok");
+        icCopy?.classList.add("ox-hidden");
+        icOk?.classList.remove("ox-hidden");
         btn.setAttribute("aria-label", btn.dataset.labelCopied ?? "Copied");
-        window.setTimeout(() => {
-          copyEl?.classList.remove("hidden");
-          checkEl?.classList.add("hidden");
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          icCopy?.classList.remove("ox-hidden");
+          icOk?.classList.add("ox-hidden");
           btn.setAttribute("aria-label", btn.dataset.labelCopy ?? "Copy");
         }, 1600);
-      } catch {
-        // Clipboard permission denied; leave command selectable.
-      }
+      });
     });
   });
 </script>

@@ -13,17 +13,20 @@
     "cta_docs": "Documentazione",
     "cta_star": "GitHub",
     "workspace_alt": "Spazio di lavoro OxideTerm a quattro pannelli: terminale SSH, shell locale, note e SFTP",
-    "stage_caption": "Spazio misto: terminale SSH, shell locale, note Markdown e SFTP in un’unica scheda"
+    "stage_caption": "Spazio misto: terminale SSH, shell locale, note Markdown e SFTP in un’unica scheda",
+    "definition": "Un emulatore di terminale e client SSH ad alte prestazioni per l'era moderna. Più sessioni, meno memoria."
   },
   "stats": {
-    "memory_value": "81 / 24 MB",
-    "memory_label": "Memoria a riposo su macOS e Windows (74%–87% in meno rispetto alla 1.x)",
+    "memory_value": "81.3 / 23.5 MB",
+    "memory_label": "Memoria a riposo su macOS e Windows (−74% / −87% rispetto a 1.x)",
     "binary_value": "60–95 MB",
     "binary_label": "Pacchetto desktop nativo senza Electron né WebView",
     "reconnect_value": "30 s",
     "reconnect_label": "Periodo di grazia che mantiene attivi vim e htop durante brevi cadute",
     "ssh_value": "russh",
-    "ssh_label": "Stack SSH puro Rust senza OpenSSL o libssh2"
+    "ssh_label": "Stack SSH in puro Rust con KEX post-quantistico e SM2/SM3/SM4 (GMSSL)",
+    "scrollback_value": "3.28 GiB",
+    "scrollback_label": "Scrollback stimato per 20M righe contro 26.82 GiB di xterm.js (−87,8%)"
   },
   "workbench": {
     "badge": "WORKBENCH",
@@ -71,7 +74,9 @@
       "Compatibile con OpenAI, Anthropic, Gemini, DeepSeek, Ollama ed endpoint compatibili",
       "Oscura automaticamente credenziali e chiavi prima di inviare il contesto al provider",
       "Il server MCP opzionale consente a Claude Code o Codex di operare sulle tue sessioni autenticate"
-    ]
+    ],
+    "tab_mixed": "Spazio misto",
+    "mixed_caption": "Terminale SSH, shell locale, SFTP e note Markdown in fino a 16 pannelli per scheda."
   },
   "architecture": {
     "badge": "ARCHITETTURA",
@@ -111,7 +116,7 @@
     "copy": "Copia comando",
     "copied": "Copiato",
     "macos": "macOS 13.0+",
-    "macos_note": "Se installi manualmente dal DMG e Gatekeeper blocca l’app, esegui: xattr -cr /Applications/OxideTerm.app",
+    "macos_note": "",
     "windows": "Windows",
     "windows_note": "Scoop aggiunge la CLI oxideterm al PATH. Se SmartScreen mostra un avviso per .exe manuali, scegli Ulteriori informazioni → Esegui comunque.",
     "linux": "Linux",
@@ -121,7 +126,9 @@
     "arm64": "ARM64",
     "x64": "x64",
     "get_latest": "Scarica l’ultima versione",
-    "all_releases": "Vedi tutte le versioni e i checksum su GitHub"
+    "all_releases": "Vedi tutte le versioni e i checksum su GitHub",
+    "detected": "Rilevato",
+    "notes_label": "Note di installazione"
   },
   "faq": {
     "badge": "FAQ",
@@ -162,5 +169,120 @@
     "legal": "Legale",
     "license_link": "Licenza GPL-3.0 →",
     "built_with": "Creato con Astro · Pubblicato su Cloudflare"
+  },
+  "nav": {
+    "proof": "Benchmark",
+    "gallery": "Galleria",
+    "specs": "Specifiche",
+    "features": "Funzioni",
+    "import": "Importa",
+    "performance": "Prestazioni",
+    "community": "Community"
+  },
+  "sftp_ops": {
+    "title": "Gestione file remoti senza cambiare strumento",
+    "subtitle": "Accedi con un utente SSH standard, eleva solo il pannello SFTP attivo quando serve, modifica i file con il tuo editor preferito e aggiorna i permessi nello stesso flusso.",
+    "sudo_title": "Elevazione sudo SFTP isolata per pannello",
+    "sudo_desc": "Passa un pannello SFTP a root su richiesta sullo stesso trasporto SSH senza toccare sudoers. SFTP standard, AI, MCP e plugin non ereditano mai la sessione elevata e la riconnessione non la ripristina automaticamente.",
+    "sudo_detail": "NOPASSWD · Password temporanea · Rilevamento automatico o sftp-server personalizzato",
+    "edit_title": "Modifica diretta e upload automatico da editor esterno",
+    "edit_desc": "Fai clic destro su un file remoto per modificarlo nell'editor integrato o aprirlo in VS Code, Sublime Text, Notepad++ o un binario personalizzato. Il monitoraggio ad eventi controlla i conflitti prima dell'invio.",
+    "edit_detail": "Salvataggio atomico · Rilevamento conflitti · Conserva le modifiche locali offline",
+    "chmod_title": "Editor permessi a 12 bit e chmod multiplo",
+    "chmod_desc": "Gestisci proprietario, gruppo, altri e SetUID, SetGID e Sticky Bit con sincronizzazione ottale in tempo reale. La selezione multipla usa caselle a tre stati per preservare i bit non modificati.",
+    "chmod_detail": "Sync ottale 0000–7777 · Modifica batch a tre stati · Audit SFTP SETSTAT",
+    "also_label": "Incluso anche:",
+    "also_items": "Coda parallela · Limite banda · Pausa/ripresa · Fallback SCP · FTP/FTPS · trzsz e ZMODEM · Anteprime integrate"
+  },
+  "migration": {
+    "title": "Importa gli host esistenti, copri l'intero stack",
+    "subtitle": "Migra le sessioni salvate dagli strumenti che già usi e unisci terminali, trasferimenti, desktop remoti e accesso MCP in una sola app nativa.",
+    "import_title": "Importa da oltre 20 client e formati",
+    "import_desc": "Trasferisci host, porte, utenti, gruppi e catene ProxyJump senza reinserire i profili manualmente.",
+    "ai_import_tag": "Importazione smart AI",
+    "import_security": "I metadati salvati sono cifrati localmente con ChaCha20-Poly1305; password, passphrase e chiavi API restano nel portachiavi di sistema.",
+    "proto_title": "Copertura protocolli e area di lavoro",
+    "proto_shell_label": "Shell e terminale",
+    "proto_shell_items": "SSH (russh), Mosh, Eternal Terminal (ET), Shell locale, WSL, shell container Docker, tmux -CC, fino a 16 pannelli per scheda",
+    "proto_transfer_label": "Trasferimento file",
+    "proto_transfer_items": "SFTP (elevazione sudo, chmod 12 bit, sync editor esterno), fallback SCP, FTP/FTPS, trzsz, ZMODEM, file manager locale",
+    "proto_network_label": "Rete e desktop",
+    "proto_network_items": "Forwarding locale (-L), remoto (-R), SOCKS5 (-D), X11, RDP / VNC / SPICE (plugin + gateway SSH), Serial, Telnet, BLE",
+    "proto_ai_label": "AI, MCP e plugin",
+    "proto_ai_items": "Modalità --offline, OxideSens AI BYOK, Claude Code e Codex via ACP, MCP revocabile, SKILL.md e plugin a 3 livelli"
+  },
+  "proof": {
+    "memory_title": "Memoria a riposo su macOS e Windows dopo il passaggio da Tauri (1.x) a GPUI nativo (2.0).",
+    "memory_note": "Nessun Electron · Nessuna WebView · Nessun GC · Rendering nativo su GPU.",
+    "scrollback_title": "Spazio di scrollback stimato per 20 terminali × 1.000.000 di righe ciascuno.",
+    "scrollback_note": "Intestazione 56 B + testo compresso 120 B (176 B/riga) contro xterm.js 6.0 (1.440 B/riga).",
+    "probe_desc": "Sonda di grazia da 30 s che mantiene attivi vim e htop durante brevi disconnessioni.",
+    "russh_desc": "SSH in puro Rust senza OpenSSL o libssh2, con KEX post-quantistico e SM2/SM3/SM4 (GMSSL).",
+    "offline_desc": "Un interruttore (--offline) disattiva aggiornamenti e marketplace per reti isolate. Nessun account né telemetria."
+  },
+  "broadsheet": {
+    "agents_heading": "Agenti, offline e architettura",
+    "agents_sub": "Pronto per gli agenti di codice quando servono, silenzioso e offline altrimenti.",
+    "acp_title": "ACP, MCP revocabile e SKILL.md",
+    "acp_desc": "Claude Code e Codex si collegano via ACP; MCP consente agli agenti di leggere i terminali aperti e operare via jump-host con permessi revocabili. L'IA BYOK è disattivata di default.",
+    "offline_title": "Offline-ready e sicurezza locale",
+    "offline_desc": "Password e chiavi API restano nel portachiavi di sistema e vengono azzerate al rilascio. Metadati cifrati con ChaCha20-Poly1305; esportazioni .oxide con Argon2id (256 MB, 4 iterazioni).",
+    "multiplex_title": "Multiplexing su singola connessione (NodeRouter)",
+    "multiplex_desc": "Terminali, SFTP, port forwarding e IDE integrato condividono un solo trasporto SSH autenticato. ProxyJump multi-hop e TOTP restano legati al nodo.",
+    "plugins_title": "Plugin a 3 livelli e 11 lingue",
+    "plugins_desc": "Plugin Manifest, Wasmtime WASM in sandbox e Process (inclusi RDP/VNC/SPICE e FIDO) con verifica dei permessi prima dell'attivazione."
+  },
+  "reviews": {
+    "title": "Voci dalla community",
+    "credit": "Traduzione dal cinese · LINUX DO e NodeSeek",
+    "quotes": {
+      "626": "Ho provato tanti client. Con questo mi è bastato importare il mio ssh-config per iniziare a lavorare. La mia configurazione funziona così com’è.",
+      "sysz": "Uso OxideTerm da molto tempo. Mi trovo così bene che non mi prendo più la briga di provare altri terminali SSH.",
+      "geek": "Ecco perché mi piacciono le app native: usano poca memoria e sono fluide.",
+      "fscarmen": "Ottimo da usare e aggiornato di continuo: ho già abbandonato FinalShell e WindTerm.",
+      "leeechsh": "Uso OxideTerm da tempo. Ho appena scoperto la versione in anteprima con GPUI: è incredibilmente fluida. Aspetto le prossime migliorie.",
+      "xmlys": "Sostengo l’open source. È davvero comodo modificare i file in un container direttamente dall’interfaccia grafica.",
+      "Leon6868": "Non pensavo che GPUI potesse offrire animazioni così fluide restando intorno agli 80 MB. Davvero ben realizzato.",
+      "jrerrq": "Nativo su Windows invece di Electron: solo poche decine di MB di memoria, al livello di Xshell.",
+      "liuliuliuliu": "Prima di tutto, qualunque software che abbandoni WebView ed Electron merita il mio supporto.",
+      "Nanase": "Ho letto «zero Electron» e ho fatto subito accesso solo per lasciare un grande plauso.",
+      "alex701": "Il calo della memoria a riposo dopo il passaggio al nativo è davvero concreto.",
+      "hutday": "Cercavo da tempo un sostituto per WindTerm: finora è l’esperienza migliore. Stella aggiunta!",
+      "thexsx": "Ho provato OxideTerm ed è davvero valido: completo di funzioni e senza continue disconnessioni.",
+      "smilenceX": "Scaricato e provato al volo: c’è già tutto quello che cercavo. Stella lasciata, lo sto testando."
+    }
+  },
+  "showcase": {
+    "menu": "Menu",
+    "estimate": "Stima a 64 bit · 120 colonne ASCII con stile predefinito",
+    "workspace_title": "Una sola finestra per ogni sessione",
+    "workspace_desc": "Unisci SSH, shell locale, SFTP e note fino a 16 pannelli. Rendering nativo su GPU con ~81 MB su macOS e ~24 MB su Windows a riposo.",
+    "sftp_title": "File remoti senza cambiare strumento",
+    "sftp_desc": "SFTP a doppio pannello sulla sessione SSH attiva, con elevazione sudo isolata per pannello, upload automatico da editor esterni e permessi a 12 bit.",
+    "ide_title": "IDE remoto integrato",
+    "ide_desc": "Modifica progetti remoti e file nei container Docker con stato Git e salvataggio sicuro.",
+    "forward_title": "Port forwarding",
+    "forward_desc": "Rileva le porte in ascolto e gestisci visivamente tunnel locali, remoti e SOCKS5.",
+    "more_summary": "Include anche plugin RDP/VNC/SPICE, ACP e MCP revocabile per Claude Code e Codex, modalità --offline e CLI oxideterm.",
+    "perf_title": "Più sessioni, meno memoria",
+    "perf_desc": "Rendering nativo su GPU con GPUI — senza Electron, WebView o GC. 74%–87% di memoria a riposo in meno rispetto a 1.x e scrollback 8,2× più compatto di xterm.js.",
+    "perf_tab_memory": "Memoria a riposo (−74% / −87%)",
+    "perf_tab_scrollback": "Scrollback 20M righe (−87,8%)",
+    "import_title": "Porta con te gli host esistenti",
+    "import_desc": "Importa host, gruppi e server intermedi, incluse le regole Match e ProxyJump. Controlla l’anteprima prima di salvare.",
+    "feat_01_title": "Multi-sessione e spazio diviso",
+    "feat_02_title": "SFTP e gestione file remoti",
+    "feat_02_points": [
+      "Elevazione sudo SFTP isolata per pannello senza modificare sudoers",
+      "Modifica diretta o upload automatico da editor esterno con controllo conflitti",
+      "Editor permessi a 12 bit e chmod multiplo (SetUID / SetGID / Sticky Bit)"
+    ],
+    "feat_03_title": "IDE remoto e modifica container",
+    "feat_04_title": "Port forwarding e rete",
+    "feat_05_title": "OxideSens e agenti AI",
+    "import_short": "Importa host, gruppi e catene ProxyJump con anteprima prima del salvataggio.",
+    "import_expand_label": "Mostra tutti gli oltre 20 formati supportati",
+    "community_title": "Voci dalla community",
+    "community_desc": "Post reali da LINUX DO e NodeSeek, tradotti con collegamento alla discussione originale."
   }
 }
