@@ -14,7 +14,8 @@
     "cta_star": "GitHub",
     "workspace_alt": "SSH 터미널, 로컬 셸, 메모, SFTP를 함께 연 OxideTerm 4분할 화면",
     "stage_caption": "혼합 워크스페이스: SSH 터미널, 로컬 셸, 마크다운 메모, SFTP를 한 탭에 배치",
-    "definition": "현대를 위한 고성능 터미널 에뮬레이터 및 SSH 클라이언트. 더 많은 세션, 더 적은 메모리."
+    "definition": "Rust와 GPUI로 구축된 고성능 터미널 에뮬레이터 및 SSH 클라이언트.",
+    "lead": "더 많은 세션, 더 적은 메모리."
   },
   "stats": {
     "memory_value": "81.3 / 23.5 MB",

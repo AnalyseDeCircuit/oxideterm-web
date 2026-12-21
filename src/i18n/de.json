@@ -14,7 +14,8 @@
     "cta_star": "GitHub",
     "workspace_alt": "OxideTerm-Arbeitsbereich mit vier Bereichen: SSH-Terminal, lokale Shell, Notizen und SFTP",
     "stage_caption": "Gemischter Arbeitsbereich: SSH-Terminal, lokale Shell, Markdown-Notizen und SFTP in einem Tab",
-    "definition": "Ein leistungsstarker Terminal-Emulator und SSH-Client für die moderne Ära. Mehr Sitzungen, weniger Speicher."
+    "definition": "Ein leistungsstarker Terminal-Emulator und SSH-Client, entwickelt mit Rust und GPUI.",
+    "lead": "Mehr Sitzungen. Weniger Speicher."
   },
   "stats": {
     "memory_value": "81.3 / 23.5 MB",

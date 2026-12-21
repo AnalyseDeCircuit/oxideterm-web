@@ -14,7 +14,8 @@
     "cta_star": "GitHub",
     "workspace_alt": "OxideTerm 四分割工作區：SSH 終端機、本機 Shell、筆記與 SFTP",
     "stage_caption": "混合工作區：同一分頁內並排使用 SSH 終端機、本機 Shell、Markdown 筆記與 SFTP",
-    "definition": "面向現代遠端伺服器的高效能終端機模擬器與 SSH 用戶端。更多工作階段，更低記憶體。"
+    "definition": "基於 Rust 與 GPUI 建構的高效能終端機模擬器與 SSH 用戶端。",
+    "lead": "更多工作階段，更低記憶體。"
   },
   "stats": {
     "memory_value": "81.3 / 23.5 MB",

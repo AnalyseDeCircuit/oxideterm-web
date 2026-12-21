@@ -14,7 +14,8 @@
     "cta_star": "GitHub",
     "workspace_alt": "Spazio di lavoro OxideTerm a quattro pannelli: terminale SSH, shell locale, note e SFTP",
     "stage_caption": "Spazio misto: terminale SSH, shell locale, note Markdown e SFTP in un’unica scheda",
-    "definition": "Un emulatore di terminale e client SSH ad alte prestazioni per l'era moderna. Più sessioni, meno memoria."
+    "definition": "Un emulatore di terminale e client SSH ad alte prestazioni scritto in Rust e GPUI.",
+    "lead": "Più sessioni. Meno memoria."
   },
   "stats": {
     "memory_value": "81.3 / 23.5 MB",

@@ -14,7 +14,8 @@
     "cta_star": "GitHub",
     "workspace_alt": "OxideTerm 四分屏工作区：SSH 终端、本地 Shell、笔记与 SFTP",
     "stage_caption": "混合工作区：同一标签页内并排使用 SSH 终端、本地 Shell、Markdown 笔记与 SFTP",
-    "definition": "面向现代远程服务器的高性能终端模拟器与 SSH 客户端。更多会话，更低内存。"
+    "definition": "基于 Rust 与 GPUI 构建的高性能终端模拟器与 SSH 客户端。",
+    "lead": "更多会话，更低内存。"
   },
   "stats": {
     "memory_value": "81.3 / 23.5 MB",

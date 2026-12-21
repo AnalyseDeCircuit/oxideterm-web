@@ -14,7 +14,8 @@
     "cta_star": "GitHub",
     "workspace_alt": "Không gian làm việc 4 khung của OxideTerm: terminal SSH, shell cục bộ, ghi chú và SFTP",
     "stage_caption": "Không gian kết hợp: terminal SSH, shell cục bộ, ghi chú Markdown và SFTP trong một thẻ",
-    "definition": "Trình giả lập terminal và SSH client hiệu năng cao cho kỷ nguyên hiện đại. Nhiều phiên hơn, ít bộ nhớ hơn."
+    "definition": "Trình giả lập thiết bị đầu cuối và ứng dụng SSH hiệu năng cao xây dựng bằng Rust và GPUI.",
+    "lead": "Nhiều phiên hơn. Ít bộ nhớ hơn."
   },
   "stats": {
     "memory_value": "81.3 / 23.5 MB",

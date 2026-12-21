@@ -14,7 +14,8 @@
     "cta_star": "GitHub",
     "workspace_alt": "SSH 端末、ローカルシェル、メモ、SFTP を並べた OxideTerm の4分割画面",
     "stage_caption": "複合ワークスペース：SSH 端末、ローカルシェル、Markdown メモ、SFTP を1つのタブに配置",
-    "definition": "現代のための高性能ターミナルエミュレータ＆SSHクライアント。より多くのセッション、より少ないメモリ。"
+    "definition": "Rust と GPUI で構築された高性能ターミナルエミュレータ兼 SSH クライアント。",
+    "lead": "より多くのセッション、より少ないメモリ。"
   },
   "stats": {
     "memory_value": "81.3 / 23.5 MB",

@@ -720,12 +720,27 @@ body.ox-body summary:focus-visible {
   color: var(--ox-ink);
 }
 
-.ox-hero__definition {
-  max-width: 42ch;
-  color: var(--ox-ink-2);
+.ox-hero__copy {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.ox-hero__lead {
+  color: var(--ox-ink);
   font-family: var(--ox-font-serif);
-  font-size: clamp(1.18rem, 1.7vw, 1.48rem);
-  line-height: 1.5;
+  font-size: clamp(1.38rem, 2.05vw, 1.78rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.ox-hero__definition {
+  max-width: 44ch;
+  color: var(--ox-ink-2);
+  font-family: var(--ox-font-sans);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.6;
   font-weight: 400;
   text-wrap: pretty;
 }
