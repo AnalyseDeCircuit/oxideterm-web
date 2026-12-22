@@ -178,7 +178,9 @@
     "features": "功能",
     "import": "匯入",
     "performance": "效能",
-    "community": "社群"
+    "community": "社群",
+    "plugins": "外掛",
+    "changelog": "更新日誌"
   },
   "sftp_ops": {
     "title": "無需切換工具的遠端檔案維運流程",
@@ -285,5 +287,71 @@
     "import_expand_label": "展開全部 20+ 支援格式",
     "community_title": "來自社群的聲音",
     "community_desc": "摘自 LINUX DO 與 NodeSeek 公開討論，保留原始表達與出處連結。"
+  },
+  "plugins_page": {
+    "meta_title": "外掛市集 — OxideTerm",
+    "meta_description": "從遠端桌面、X11 轉送到 AI 程式設計助手，按需擴充你的工作環境。",
+    "title": "外掛市集",
+    "subtitle": "從遠端桌面、X11 轉送到 AI 程式設計助手，按需擴充你的工作環境。",
+    "offline_note": "提供離線安裝包與 SHA-256 校驗碼",
+    "search_placeholder": "搜尋外掛名稱、協定、語言或作者...",
+    "all_categories": "全部",
+    "count_label": "款外掛",
+    "showing_label": "顯示 {shown} / {total}",
+    "empty_title": "沒有符合條件的外掛",
+    "empty_desc": "請嘗試其他關鍵字，或切回全部分類。",
+    "reset_filters": "重設篩選",
+    "requires": "最低 OxideTerm 版本需求",
+    "source": "原始碼",
+    "offline_packages": "離線包下載",
+    "universal_package": "全平台通用",
+    "universal_desc": "全平台通用包（macOS · Windows · Linux）",
+    "copy_sha": "複製 SHA-256",
+    "copied": "已複製",
+    "download_zip": "下載 .zip",
+    "no_packages": "請在應用內外掛管理員安裝",
+    "install_guide_title": "離線包安裝方式",
+    "install_guide_steps": "下載對應平台的 .zip 離線包並核對 SHA-256，接著在 OxideTerm 中開啟「設定 → 外掛 → 從本機壓縮檔安裝」，於 --offline 離線模式亦可直接安裝。",
+    "docs_link": "外掛文件",
+    "repo_link": "外掛倉庫",
+    "fallback_title": "建置時未能取得外掛索引",
+    "fallback_desc": "可直接前往 GitHub 上的 oxideterm-plugins 倉庫瀏覽並下載所有離線包。",
+    "fallback_cta": "前往 oxideterm-plugins",
+    "categories": {
+      "remote-connections": "遠端連線協定",
+      "acp": "ACP 程式 Agent",
+      "host-tools": "主機工具",
+      "host-sources": "動態主機來源",
+      "workspace": "工作區",
+      "preview": "檔案預覽",
+      "utilities": "實用工具",
+      "language": "語言支援",
+      "backgrounds": "桌布包"
+    },
+    "eyebrow": "讓 OxideTerm 做得更多",
+    "search_terms": {
+      "desktop": "遠端桌面",
+      "assistant": "程式設計助手",
+      "syntax": "語法醒目提示"
+    }
+  },
+  "changelog_page": {
+    "meta_title": "更新日誌 — OxideTerm",
+    "meta_description": "OxideTerm 原生桌面版各版本更新說明與演進記錄。",
+    "title": "更新日誌",
+    "subtitle": "與 GitHub Releases 自動同步。",
+    "filter_all": "全部",
+    "filter_stable": "穩定版",
+    "filter_prerelease": "預覽版",
+    "latest_badge": "最新穩定版",
+    "prerelease_badge": "預覽版",
+    "download_release": "下載安裝",
+    "view_github": "GitHub 發佈頁",
+    "all_releases_github": "全部 GitHub Releases",
+    "assets_label": "{count} 個發佈檔案",
+    "fallback_title": "暫時無法載入更新日誌",
+    "fallback_desc": "請前往 GitHub Releases 檢視完整版本歷史與安裝檔。",
+    "fallback_cta": "前往 GitHub Releases",
+    "jump_label": "版本索引"
   }
 }

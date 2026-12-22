@@ -68,3 +68,27 @@ export function legalPath(lang: LangKey): string {
   if (lang === "zh-hans") return `/${lang}/legal/`;
   return "/legal/";
 }
+
+export function pluginsPath(lang: LangKey): string {
+  return lang === "en" ? "/plugins/" : `/${lang}/plugins/`;
+}
+
+export function changelogPath(lang: LangKey): string {
+  if (lang === "zh-hans" || lang === "zh-hant") return "/zh-hans/changelog/";
+  return "/changelog/";
+}
+
+export type PageRoute = "home" | "plugins" | "changelog" | "legal";
+
+export function routePath(route: PageRoute, lang: LangKey): string {
+  switch (route) {
+    case "plugins":
+      return pluginsPath(lang);
+    case "changelog":
+      return changelogPath(lang);
+    case "legal":
+      return legalPath(lang);
+    default:
+      return langPath(lang);
+  }
+}

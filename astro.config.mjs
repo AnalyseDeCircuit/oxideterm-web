@@ -8,6 +8,7 @@ export default defineConfig({
   redirects: {
     "/docs/features/launcher/": "/docs/features/local-terminal/",
     "/zh-hans/docs/features/launcher/": "/zh-hans/docs/features/local-terminal/",
+    "/zh-hant/changelog/": "/zh-hans/changelog/",
   },
   vite: {
     plugins: [tailwindcss()],

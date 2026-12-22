@@ -1,12 +1,13 @@
 ---
-import type { LangKey } from "@/i18n";
-import { t, languages, langPath, docsPath, legalPath } from "@/i18n";
+import type { LangKey, PageRoute } from "@/i18n";
+import { t, languages, langPath, docsPath, legalPath, pluginsPath, changelogPath, routePath } from "@/i18n";
 
 interface Props {
   lang: LangKey;
+  pageRoute?: PageRoute;
 }
 
-const { lang } = Astro.props;
+const { lang, pageRoute = "home" } = Astro.props;
 const i = t(lang);
 ---
 
@@ -27,10 +28,11 @@ const i = t(lang);
         </a>
 
         <nav class="ox-footer__links">
+          <a href={pluginsPath(lang)}>{i.nav.plugins}</a>
+          <a href={changelogPath(lang)}>{i.nav.changelog}</a>
           <a href={docsPath(lang)}>{i.footer.docs}</a>
           <a href={`${docsPath(lang)}faq/`}>FAQ</a>
           <a href="https://github.com/AnalyseDeCircuit/oxideterm">{i.footer.source}</a>
-          <a href="https://github.com/AnalyseDeCircuit/oxideterm/releases">{i.footer.releases}</a>
           <a href={legalPath(lang)}>{i.footer.compliance}</a>
           <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>
         </nav>
@@ -39,7 +41,7 @@ const i = t(lang);
       <nav class="ox-footer__langs" aria-label={i.footer.language}>
         {languages.map((language) => (
           <a
-            href={langPath(language.key)}
+            href={routePath(pageRoute, language.key)}
             class:list={[language.key === lang && "is-active"]}
           >
             {language.label}

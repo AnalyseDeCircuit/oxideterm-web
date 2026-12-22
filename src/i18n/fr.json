@@ -178,7 +178,9 @@
     "features": "Fonctionnalités",
     "import": "Import",
     "performance": "Performance",
-    "community": "Communauté"
+    "community": "Communauté",
+    "plugins": "Plugins",
+    "changelog": "Journal"
   },
   "sftp_ops": {
     "title": "Opérations de fichiers distants sans changer d'outil",
@@ -285,5 +287,71 @@
     "import_expand_label": "Afficher les 20+ formats pris en charge",
     "community_title": "La voix de la communauté",
     "community_desc": "Messages réels issus de LINUX DO et NodeSeek, traduits avec un lien vers chaque fil d'origine."
+  },
+  "plugins_page": {
+    "meta_title": "Catalogue de plugins — OxideTerm",
+    "meta_description": "Accédez à un bureau à distance, affichez des applications X11 ou intégrez votre assistant de programmation.",
+    "title": "Catalogue de plugins",
+    "subtitle": "Accédez à un bureau à distance, affichez des applications X11 ou intégrez votre assistant de programmation.",
+    "offline_note": "Archives hors ligne avec sommes de contrôle SHA-256",
+    "search_placeholder": "Rechercher un plugin, protocole, langage ou auteur...",
+    "all_categories": "Tous",
+    "count_label": "plugins",
+    "showing_label": "{shown} sur {total}",
+    "empty_title": "Aucun plugin correspondant",
+    "empty_desc": "Essayez un autre mot-clé ou réinitialisez les filtres.",
+    "reset_filters": "Effacer les filtres",
+    "requires": "Version minimale d’OxideTerm",
+    "source": "Source",
+    "offline_packages": "Paquets hors ligne",
+    "universal_package": "Universel",
+    "universal_desc": "Archive universelle (macOS · Windows · Linux)",
+    "copy_sha": "Copier SHA-256",
+    "copied": "Copié",
+    "download_zip": "Télécharger .zip",
+    "no_packages": "Installer depuis le gestionnaire de plugins OxideTerm",
+    "install_guide_title": "Installation hors ligne",
+    "install_guide_steps": "Téléchargez l’archive .zip adaptée et vérifiez son SHA-256, puis ouvrez OxideTerm → Paramètres → Plugins → Installer depuis une archive locale.",
+    "docs_link": "Doc plugins",
+    "repo_link": "Dépôt des plugins",
+    "fallback_title": "Catalogue indisponible lors du build",
+    "fallback_desc": "Parcourez tous les plugins et archives hors ligne directement sur oxideterm-plugins.",
+    "fallback_cta": "Ouvrir oxideterm-plugins",
+    "categories": {
+      "remote-connections": "Connexions distantes",
+      "acp": "Agents ACP",
+      "host-tools": "Outils hôte",
+      "host-sources": "Sources d’hôtes",
+      "workspace": "Espace de travail",
+      "preview": "Aperçus",
+      "utilities": "Utilitaires",
+      "language": "Langages",
+      "backgrounds": "Arrière-plans"
+    },
+    "eyebrow": "Personnalisez OxideTerm",
+    "search_terms": {
+      "desktop": "Bureau à distance",
+      "assistant": "Assistant de programmation",
+      "syntax": "Coloration syntaxique"
+    }
+  },
+  "changelog_page": {
+    "meta_title": "Journal des versions — OxideTerm",
+    "meta_description": "Historique et notes de version d’OxideTerm.",
+    "title": "Journal des versions",
+    "subtitle": "Synchronisé automatiquement depuis GitHub Releases.",
+    "filter_all": "Toutes",
+    "filter_stable": "Stable",
+    "filter_prerelease": "Préversion",
+    "latest_badge": "Dernière",
+    "prerelease_badge": "Préversion",
+    "download_release": "Télécharger",
+    "view_github": "GitHub",
+    "all_releases_github": "Toutes les GitHub Releases",
+    "assets_label": "{count} fichiers",
+    "fallback_title": "Notes de version temporairement indisponibles",
+    "fallback_desc": "Consultez l’historique complet sur GitHub Releases.",
+    "fallback_cta": "Ouvrir GitHub Releases",
+    "jump_label": "Versions"
   }
 }

@@ -178,7 +178,9 @@
     "features": "Features",
     "import": "Import",
     "performance": "Performance",
-    "community": "Community"
+    "community": "Community",
+    "plugins": "Plugins",
+    "changelog": "Changelog"
   },
   "sftp_ops": {
     "title": "Remote file operations without switching tools",
@@ -285,5 +287,71 @@
     "import_expand_label": "Show all 20+ supported formats",
     "community_title": "Community Voices",
     "community_desc": "Real posts from LINUX DO and NodeSeek, translated from Chinese with links to each original thread."
+  },
+  "plugins_page": {
+    "meta_title": "Plugin Marketplace — OxideTerm",
+    "meta_description": "Add a remote desktop, forward X11 apps or bring your coding assistant into the terminal.",
+    "title": "Plugin Marketplace",
+    "subtitle": "Add a remote desktop, forward X11 apps or bring your coding assistant into the terminal.",
+    "offline_note": "Offline ZIP downloads with SHA-256 checksums",
+    "search_placeholder": "Search plugins, protocols, languages, or authors...",
+    "all_categories": "All",
+    "count_label": "plugins",
+    "showing_label": "Showing {shown} of {total}",
+    "empty_title": "No matching plugins",
+    "empty_desc": "Try a different keyword or switch back to all categories.",
+    "reset_filters": "Clear filters",
+    "requires": "Minimum OxideTerm version",
+    "source": "Source",
+    "offline_packages": "Offline packages",
+    "universal_package": "Universal",
+    "universal_desc": "Universal archive (macOS · Windows · Linux)",
+    "copy_sha": "Copy SHA-256",
+    "copied": "Copied",
+    "download_zip": "Download .zip",
+    "no_packages": "Install from OxideTerm Plugin Manager",
+    "install_guide_title": "Installing offline packages",
+    "install_guide_steps": "Download the matching .zip archive and verify its SHA-256 checksum, then open OxideTerm → Settings → Plugins → Install from local archive. Works fully offline under --offline mode.",
+    "docs_link": "Plugin Docs",
+    "repo_link": "Plugin Repository",
+    "fallback_title": "Plugin catalog unavailable at build time",
+    "fallback_desc": "Browse all plugins and offline packages directly in the oxideterm-plugins repository on GitHub.",
+    "fallback_cta": "Open oxideterm-plugins on GitHub",
+    "categories": {
+      "remote-connections": "Remote Connections",
+      "acp": "ACP Agents",
+      "host-tools": "Host Tools",
+      "host-sources": "Host Sources",
+      "workspace": "Workspace",
+      "preview": "Previews",
+      "utilities": "Utilities",
+      "language": "Languages",
+      "backgrounds": "Backgrounds"
+    },
+    "eyebrow": "Extend OxideTerm",
+    "search_terms": {
+      "desktop": "Remote desktop",
+      "assistant": "Coding assistant",
+      "syntax": "Syntax highlighting"
+    }
+  },
+  "changelog_page": {
+    "meta_title": "Changelog — OxideTerm",
+    "meta_description": "Release history and notes for OxideTerm native desktop builds across macOS, Windows, and Linux.",
+    "title": "Changelog",
+    "subtitle": "Synced automatically from GitHub Releases.",
+    "filter_all": "All",
+    "filter_stable": "Stable",
+    "filter_prerelease": "Prerelease",
+    "latest_badge": "Latest",
+    "prerelease_badge": "Prerelease",
+    "download_release": "Download",
+    "view_github": "GitHub",
+    "all_releases_github": "All GitHub Releases",
+    "assets_label": "{count} release assets",
+    "fallback_title": "Release notes temporarily unavailable",
+    "fallback_desc": "View the complete release history and downloadable installers on GitHub Releases.",
+    "fallback_cta": "Open GitHub Releases",
+    "jump_label": "Versions"
   }
 }

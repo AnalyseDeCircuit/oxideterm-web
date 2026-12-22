@@ -1,19 +1,26 @@
 ---
 import "@/styles/landing.css";
-import type { LangKey } from "@/i18n";
-import { t, languages, langPath, docsPath } from "@/i18n";
+import type { LangKey, PageRoute } from "@/i18n";
+import { t, languages, langPath, docsPath, pluginsPath, changelogPath, routePath } from "@/i18n";
 import { getGitHubStars } from "@/consts";
 import { icon } from "@/lib/icons";
 
 interface Props {
   lang: LangKey;
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  pageRoute?: PageRoute;
 }
 
-const { lang } = Astro.props;
+const { lang, title, description, canonicalPath, pageRoute = "home" } = Astro.props;
 const i = t(lang);
 const stars = await getGitHubStars();
 const currentLangLabel = languages.find((l) => l.key === lang)?.label ?? "English";
 const homeBase = langPath(lang);
+const pageTitle = title ?? i.meta.title;
+const pageDesc = description ?? i.meta.description;
+const pageCanonical = canonicalPath ?? homeBase;
 ---
 
 <!doctype html>
@@ -21,15 +28,15 @@ const homeBase = langPath(lang);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>{i.meta.title}</title>
-    <meta name="description" content={i.meta.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
     <meta name="theme-color" content="#f6f4ef" />
     <link rel="icon" type="image/png" href="/images/app-icon.png" />
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
-    <meta property="og:title" content={i.meta.title} />
-    <meta property="og:description" content={i.meta.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDesc} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={`https://oxideterm.app${homeBase}`} />
+    <meta property="og:url" content={`https://oxideterm.app${pageCanonical}`} />
     <meta property="og:image" content="https://oxideterm.app/images/screenshots/workspace.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -59,6 +66,7 @@ const homeBase = langPath(lang);
           <a href={`${homeBase}#import`} class="ox-nav__link" data-nav-section="import">{i.nav.import}</a>
           <a href={`${homeBase}#performance`} class="ox-nav__link" data-nav-section="performance">{i.nav.performance}</a>
           <a href={`${homeBase}#community`} class="ox-nav__link" data-nav-section="community">{i.nav.community}</a>
+          <a href={pluginsPath(lang)} class:list={["ox-nav__link", pageRoute === "plugins" && "is-active"]}>{i.nav.plugins}</a>
           <a href={docsPath(lang)} class="ox-nav__link">{i.footer.docs}</a>
         </nav>
 
@@ -83,7 +91,7 @@ const homeBase = langPath(lang);
             <div id="lang-menu" class="ox-lang__menu ox-hidden">
               {languages.map((language) => (
                 <a
-                  href={langPath(language.key)}
+                  href={routePath(pageRoute, language.key)}
                   class:list={["ox-lang__opt", language.key === lang && "is-active"]}
                 >
                   {language.label}
@@ -118,9 +126,10 @@ const homeBase = langPath(lang);
           <a href={`${homeBase}#import`} class="ox-mobile-nav__link">{i.nav.import}</a>
           <a href={`${homeBase}#performance`} class="ox-mobile-nav__link">{i.nav.performance}</a>
           <a href={`${homeBase}#community`} class="ox-mobile-nav__link">{i.nav.community}</a>
+          <a href={pluginsPath(lang)} class:list={["ox-mobile-nav__link", pageRoute === "plugins" && "is-active"]}>{i.nav.plugins}</a>
           <a href={docsPath(lang)} class="ox-mobile-nav__link">{i.footer.docs}</a>
-          <a href="https://github.com/AnalyseDeCircuit/oxideterm/releases" class="ox-mobile-nav__link">
-            {i.footer.releases}
+          <a href={changelogPath(lang)} class:list={["ox-mobile-nav__link", pageRoute === "changelog" && "is-active"]}>
+            {i.nav.changelog}
           </a>
           <a href="https://github.com/AnalyseDeCircuit/oxideterm" class="ox-mobile-nav__link">
             GitHub{stars ? ` · ${stars}` : ""}
@@ -130,7 +139,7 @@ const homeBase = langPath(lang);
             <div class="ox-mobile-nav__lang-grid">
               {languages.map((language) => (
                 <a
-                  href={langPath(language.key)}
+                  href={routePath(pageRoute, language.key)}
                   class:list={["ox-mobile-nav__link", language.key === lang && "is-active"]}
                 >
                   {language.label}

@@ -1,0 +1,20 @@
+---
+import Landing from "@/layouts/Landing.astro";
+import ChangelogFeed from "@/components/ChangelogFeed.astro";
+import Footer from "@/components/Footer.astro";
+import { t, changelogPath } from "@/i18n";
+
+const lang = "zh-hans";
+const c = t(lang).changelog_page;
+---
+
+<Landing
+  lang={lang}
+  title={c.meta_title}
+  description={c.meta_description}
+  canonicalPath={changelogPath(lang)}
+  pageRoute="changelog"
+>
+  <ChangelogFeed lang={lang} />
+  <Footer lang={lang} pageRoute="changelog" />
+</Landing>

@@ -178,7 +178,9 @@
     "features": "機能",
     "import": "インポート",
     "performance": "性能",
-    "community": "コミュニティ"
+    "community": "コミュニティ",
+    "plugins": "プラグイン",
+    "changelog": "変更履歴"
   },
   "sftp_ops": {
     "title": "ツールを切り替えずに完結するリモートファイル運用",
@@ -285,5 +287,71 @@
     "import_expand_label": "20 以上の対応形式をすべて表示",
     "community_title": "コミュニティの声",
     "community_desc": "LINUX DO と NodeSeek の公開スレッドより抜粋（元スレッドへのリンク付き）。"
+  },
+  "plugins_page": {
+    "meta_title": "プラグイン一覧 — OxideTerm",
+    "meta_description": "リモートデスクトップ、X11 転送、AI コーディング支援など、必要な機能を追加できます。",
+    "title": "プラグイン一覧",
+    "subtitle": "リモートデスクトップ、X11 転送、AI コーディング支援など、必要な機能を追加できます。",
+    "offline_note": "オフライン用 ZIP と SHA-256 チェックサムを提供",
+    "search_placeholder": "プラグイン名、プロトコル、言語、作成者で検索...",
+    "all_categories": "すべて",
+    "count_label": "件のプラグイン",
+    "showing_label": "{shown} / {total} 件を表示",
+    "empty_title": "一致するプラグインがありません",
+    "empty_desc": "別のキーワードを試すか、カテゴリフィルタをリセットしてください。",
+    "reset_filters": "フィルタをクリア",
+    "requires": "必要な最小 OxideTerm バージョン",
+    "source": "ソース",
+    "offline_packages": "オフラインパッケージ",
+    "universal_package": "ユニバーサル",
+    "universal_desc": "ユニバーサルアーカイブ（macOS · Windows · Linux）",
+    "copy_sha": "SHA-256 をコピー",
+    "copied": "コピー済み",
+    "download_zip": ".zip をダウンロード",
+    "no_packages": "OxideTerm 内のプラグインマネージャーからインストール",
+    "install_guide_title": "オフラインインストール方法",
+    "install_guide_steps": "対象プラットフォームの .zip をダウンロードして SHA-256 を検証し、OxideTerm の「設定 → プラグイン → ローカルアーカイブからインストール」で導入できます。",
+    "docs_link": "プラグインドキュメント",
+    "repo_link": "プラグインリポジトリ",
+    "fallback_title": "ビルド時にプラグイン一覧を取得できませんでした",
+    "fallback_desc": "GitHub の oxideterm-plugins リポジトリで全プラグインとオフラインパッケージを確認できます。",
+    "fallback_cta": "GitHub で開く",
+    "categories": {
+      "remote-connections": "リモート接続",
+      "acp": "ACP エージェント",
+      "host-tools": "ホストツール",
+      "host-sources": "ホストソース",
+      "workspace": "ワークスペース",
+      "preview": "プレビュー",
+      "utilities": "ユーティリティ",
+      "language": "言語サポート",
+      "backgrounds": "壁紙パック"
+    },
+    "eyebrow": "OxideTerm を拡張",
+    "search_terms": {
+      "desktop": "リモートデスクトップ",
+      "assistant": "コーディング支援",
+      "syntax": "構文ハイライト"
+    }
+  },
+  "changelog_page": {
+    "meta_title": "変更履歴 — OxideTerm",
+    "meta_description": "OxideTerm の各バージョンリリースノートと変更履歴。",
+    "title": "変更履歴",
+    "subtitle": "GitHub Releases から自動同期されます。",
+    "filter_all": "すべて",
+    "filter_stable": "安定版",
+    "filter_prerelease": "プレリリース",
+    "latest_badge": "最新",
+    "prerelease_badge": "プレリリース",
+    "download_release": "ダウンロード",
+    "view_github": "GitHub",
+    "all_releases_github": "すべての GitHub Releases",
+    "assets_label": "{count} 個のアセット",
+    "fallback_title": "リリースノートを読み込めませんでした",
+    "fallback_desc": "GitHub Releases で完全な変更履歴とインストーラーをご覧ください。",
+    "fallback_cta": "GitHub Releases を開く",
+    "jump_label": "バージョン"
   }
 }

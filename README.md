@@ -27,6 +27,29 @@ pnpm build        # Production build → dist/
 pnpm preview      # Preview production build
 ```
 
+## Website updates
+
+The production build reads the public Registry V2 index and checks each history
+file against its advertised size and SHA-256 before selecting the indexed version.
+Release metadata comes from GitHub; stable notes come from the English and Chinese
+changelogs at the latest published stable tag. Preview notes use their own tag.
+A missing manifest, invalid download or incomplete release fails the build.
+Deploy `dist/` only after a successful `pnpm build` so the previous site stays live.
+
+Create a Cloudflare Pages deploy hook for the production branch. Configure
+`CLOUDFLARE_DEPLOY_HOOK_URL` as a secret in these three locations:
+
+- `oxideterm-web` repository: manual rebuilds and the daily check at 03:17 UTC.
+- `oxideterm` repository: after the native release assets pass validation.
+- `oxideterm-plugins` → Environments → `website`: after publishing a changed
+  index, including via reusable workflows. No cross-repository token is needed.
+
+Deploy the website first so `/site-data.json` exists. The daily check compares
+its release and registry revisions with the current upstream data and requests
+a rebuild only on changes. A failed site refresh does not invalidate a release.
+A read-only `GITHUB_TOKEN` in the Pages build environment is optional for API
+rate limits; public raw files never need it.
+
 ## Structure
 
 ```

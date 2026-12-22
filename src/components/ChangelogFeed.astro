@@ -1,0 +1,238 @@
+---
+import type { LangKey } from "@/i18n";
+import { t, langPath } from "@/i18n";
+import { releasesUrl } from "@/consts";
+import { icon } from "@/lib/icons";
+import { getChangelogReleases } from "@/lib/releases";
+
+interface Props {
+  lang: LangKey;
+}
+
+const { lang } = Astro.props;
+const isChinese = lang === "zh-hans" || lang === "zh-hant";
+const c = t(lang).changelog_page;
+const homeBase = langPath(lang);
+const releases = await getChangelogReleases();
+
+const latestStableTag = releases.find((r) => !r.prerelease)?.tag;
+const hasPrereleases = releases.some((r) => r.prerelease);
+const externalIcon = icon("arrowUpRight", { size: 13, strokeWidth: 1.8 });
+const downloadIcon = icon("download", { size: 13, strokeWidth: 1.9 });
+
+function formatDate(iso: string): string {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return iso.slice(0, 10);
+  try {
+    return new Intl.DateTimeFormat(isChinese ? "zh-CN" : "en-US", {
+      year: "numeric",
+      month: isChinese ? "numeric" : "short",
+      day: "numeric",
+    }).format(date);
+  } catch {
+    return iso.slice(0, 10);
+  }
+}
+---
+
+<section class="ox-subpage-hero">
+  <div class="ox-frame">
+    <div class="ox-subpage-head">
+      <div class="ox-subpage-head__main">
+        <span class="ox-eyebrow">CHANGELOG</span>
+        <h1>{c.title}</h1>
+        <p class="ox-subpage-sub">{c.subtitle}</p>
+      </div>
+      <div class="ox-subpage-head__actions">
+        <a href={`${homeBase}#download`} class="ox-btn ox-btn--orange ox-btn--sm">
+          <span aria-hidden="true" set:html={downloadIcon} />
+          <span>{c.download_release}</span>
+        </a>
+        <a
+          href={releasesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ox-btn ox-btn--quiet ox-btn--sm"
+        >
+          <span>{c.all_releases_github}</span>
+          <span aria-hidden="true" set:html={externalIcon} />
+        </a>
+      </div>
+    </div>
+
+    {hasPrereleases && releases.length > 0 && (
+      <div class="ox-filter-pills ox-changelog-filters" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          class="ox-filter-pill is-active"
+          aria-selected="true"
+          data-rel-filter="all"
+        >
+          <span>{c.filter_all}</span>
+          <span class="ox-filter-pill__count">{releases.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="ox-filter-pill"
+          aria-selected="false"
+          data-rel-filter="stable"
+        >
+          <span>{c.filter_stable}</span>
+          <span class="ox-filter-pill__count">
+            {releases.filter((r) => !r.prerelease).length}
+          </span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="ox-filter-pill"
+          aria-selected="false"
+          data-rel-filter="prerelease"
+        >
+          <span>{c.filter_prerelease}</span>
+          <span class="ox-filter-pill__count">
+            {releases.filter((r) => r.prerelease).length}
+          </span>
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+
+<section class="ox-subpage-body">
+  <div class="ox-frame">
+    {releases.length === 0 ? (
+      <div class="ox-empty-card">
+        <h3>{c.fallback_title}</h3>
+        <p>{c.fallback_desc}</p>
+        <a
+          href={releasesUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ox-btn ox-btn--orange ox-btn--sm"
+        >
+          <span>{c.fallback_cta}</span>
+          <span aria-hidden="true" set:html={externalIcon} />
+        </a>
+      </div>
+    ) : (
+      <div class="ox-changelog-layout">
+        <aside class="ox-changelog-rail" aria-label={c.jump_label}>
+          <div class="ox-changelog-rail__title">{c.jump_label}</div>
+          <nav class="ox-changelog-rail__list">
+            {releases.map((rel) => (
+              <a
+                href={`#${rel.tag}`}
+                class:list={[
+                  "ox-changelog-rail__item",
+                  rel.tag === latestStableTag && "is-latest",
+                ]}
+                data-rel-rail-item
+                data-prerelease={rel.prerelease ? "true" : "false"}
+              >
+                <span class="ox-changelog-rail__tag">{rel.tag}</span>
+                <span class="ox-changelog-rail__date">{formatDate(rel.publishedAt)}</span>
+              </a>
+            ))}
+          </nav>
+        </aside>
+
+        <div class="ox-changelog-list">
+          {releases.map((rel) => {
+            const bodyHtml = isChinese ? rel.zhHtml : rel.enHtml;
+            const isLatest = rel.tag === latestStableTag;
+
+            return (
+              <article
+                id={rel.tag}
+                class="ox-release-card"
+                data-release-card
+                data-prerelease={rel.prerelease ? "true" : "false"}
+              >
+                <header class="ox-release-card__head">
+                  <div class="ox-release-card__title-group">
+                    <div class="ox-release-card__badges">
+                      <a href={`#${rel.tag}`} class="ox-release-card__tag">
+                        {rel.tag}
+                      </a>
+                      {isLatest && (
+                        <span class="ox-status-badge ox-status-badge--orange">
+                          {c.latest_badge}
+                        </span>
+                      )}
+                      {rel.prerelease && (
+                        <span class="ox-status-badge ox-status-badge--muted">
+                          {c.prerelease_badge}
+                        </span>
+                      )}
+                    </div>
+                    {rel.name !== rel.tag && <h2>{rel.name}</h2>}
+                    <div class="ox-release-card__meta">
+                      {rel.publishedAt && (
+                        <time datetime={rel.publishedAt}>{formatDate(rel.publishedAt)}</time>
+                      )}
+                      {rel.assetCount > 0 && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>
+                            {c.assets_label.replace("{count}", String(rel.assetCount))}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+
+                  <div class="ox-release-card__links">
+                    {isLatest && (
+                      <a href={`${homeBase}#download`} class="ox-btn ox-btn--ink ox-btn--xs">
+                        <span aria-hidden="true" set:html={downloadIcon} />
+                        <span>{c.download_release}</span>
+                      </a>
+                    )}
+                    <a
+                      href={rel.htmlUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="ox-btn ox-btn--quiet ox-btn--xs"
+                    >
+                      <span>{c.view_github}</span>
+                      <span aria-hidden="true" set:html={externalIcon} />
+                    </a>
+                  </div>
+                </header>
+
+                {bodyHtml && <div class="ox-release-prose" set:html={bodyHtml} />}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  const filterBtns = Array.from(document.querySelectorAll("[data-rel-filter]"));
+  const cards = Array.from(document.querySelectorAll("[data-release-card]"));
+  const railItems = Array.from(document.querySelectorAll("[data-rel-rail-item]"));
+
+  for (const btn of filterBtns) {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-rel-filter") || "all";
+      for (const other of filterBtns) {
+        const active = other === btn;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      for (const el of [...cards, ...railItems]) {
+        const isPre = el.getAttribute("data-prerelease") === "true";
+        const visible =
+          mode === "all" || (mode === "stable" && !isPre) || (mode === "prerelease" && isPre);
+        el.classList.toggle("ox-hidden", !visible);
+      }
+    });
+  }
+</script>

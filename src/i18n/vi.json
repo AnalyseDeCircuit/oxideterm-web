@@ -178,7 +178,9 @@
     "features": "Tính năng",
     "import": "Nhập",
     "performance": "Hiệu năng",
-    "community": "Cộng đồng"
+    "community": "Cộng đồng",
+    "plugins": "Plugin",
+    "changelog": "Nhật ký"
   },
   "sftp_ops": {
     "title": "Thao tác tệp từ xa không cần chuyển công cụ",
@@ -285,5 +287,71 @@
     "import_expand_label": "Hiện tất cả hơn 20 định dạng hỗ trợ",
     "community_title": "Tiếng nói từ cộng đồng",
     "community_desc": "Trích dẫn thực tế từ LINUX DO và NodeSeek, kèm liên kết đến bài viết gốc."
+  },
+  "plugins_page": {
+    "meta_title": "Kho plugin — OxideTerm",
+    "meta_description": "Truy cập máy tính từ xa, chuyển tiếp ứng dụng X11 hoặc tích hợp trợ lý lập trình AI.",
+    "title": "Kho plugin",
+    "subtitle": "Truy cập máy tính từ xa, chuyển tiếp ứng dụng X11 hoặc tích hợp trợ lý lập trình AI.",
+    "offline_note": "Gói ZIP ngoại tuyến kèm mã kiểm tra SHA-256",
+    "search_placeholder": "Tìm plugin, giao thức, ngôn ngữ hoặc tác giả...",
+    "all_categories": "Tất cả",
+    "count_label": "plugin",
+    "showing_label": "Hiển thị {shown} / {total}",
+    "empty_title": "Không tìm thấy plugin phù hợp",
+    "empty_desc": "Hãy thử từ khóa khác hoặc đặt lại bộ lọc.",
+    "reset_filters": "Xóa bộ lọc",
+    "requires": "Phiên bản OxideTerm tối thiểu",
+    "source": "Mã nguồn",
+    "offline_packages": "Gói ngoại tuyến",
+    "universal_package": "Đa nền tảng",
+    "universal_desc": "Gói dùng chung (macOS · Windows · Linux)",
+    "copy_sha": "Sao chép SHA-256",
+    "copied": "Đã sao chép",
+    "download_zip": "Tải .zip",
+    "no_packages": "Cài đặt qua Trình quản lý Plugin trong OxideTerm",
+    "install_guide_title": "Cài đặt gói ngoại tuyến",
+    "install_guide_steps": "Tải tệp .zip tương ứng và đối chiếu SHA-256, sau đó mở OxideTerm → Cài đặt → Plugin → Cài từ tệp nén cục bộ.",
+    "docs_link": "Tài liệu plugin",
+    "repo_link": "Kho mã nguồn plugin",
+    "fallback_title": "Không thể tải danh mục plugin khi build",
+    "fallback_desc": "Xem toàn bộ plugin và gói ngoại tuyến trực tiếp tại kho oxideterm-plugins trên GitHub.",
+    "fallback_cta": "Mở oxideterm-plugins",
+    "categories": {
+      "remote-connections": "Kết nối từ xa",
+      "acp": "Tác tử ACP",
+      "host-tools": "Công cụ máy chủ",
+      "host-sources": "Nguồn máy chủ",
+      "workspace": "Không gian làm việc",
+      "preview": "Xem trước",
+      "utilities": "Tiện ích",
+      "language": "Ngôn ngữ",
+      "backgrounds": "Hình nền"
+    },
+    "eyebrow": "Mở rộng OxideTerm",
+    "search_terms": {
+      "desktop": "Máy tính từ xa",
+      "assistant": "Trợ lý lập trình",
+      "syntax": "Tô sáng cú pháp"
+    }
+  },
+  "changelog_page": {
+    "meta_title": "Nhật ký thay đổi — OxideTerm",
+    "meta_description": "Lịch sử phát hành và ghi chú phiên bản OxideTerm.",
+    "title": "Nhật ký thay đổi",
+    "subtitle": "Tự động đồng bộ từ GitHub Releases.",
+    "filter_all": "Tất cả",
+    "filter_stable": "Ổn định",
+    "filter_prerelease": "Bản thử nghiệm",
+    "latest_badge": "Mới nhất",
+    "prerelease_badge": "Bản thử nghiệm",
+    "download_release": "Tải xuống",
+    "view_github": "GitHub",
+    "all_releases_github": "Tất cả GitHub Releases",
+    "assets_label": "{count} tệp phát hành",
+    "fallback_title": "Tạm thời không tải được ghi chú phát hành",
+    "fallback_desc": "Xem toàn bộ lịch sử phiên bản và bộ cài trên GitHub Releases.",
+    "fallback_cta": "Mở GitHub Releases",
+    "jump_label": "Phiên bản"
   }
 }

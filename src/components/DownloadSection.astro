@@ -1,6 +1,6 @@
 ---
 import type { LangKey } from "@/i18n";
-import { t } from "@/i18n";
+import { t, changelogPath } from "@/i18n";
 import { icon, filledIcon } from "@/lib/icons";
 import { getStableRelease, releasesUrl } from "@/consts";
 
@@ -135,20 +135,20 @@ const resolved = platforms.map(({ archGroups, ...platform }) => {
   const groups = archGroups
     .map((group) => ({
       ...group,
-      items: release
-        ? group.items.flatMap(({ label, suffix }) => {
-            const filename = `OxideTerm_${release.version}_${suffix}`;
-            return release.assets.has(filename)
-              ? [{ label, url: `${releasesUrl}/download/${release.tag}/${filename}` }]
-              : [];
-          })
-        : [],
+      items: group.items.flatMap(({ label, suffix }) => {
+        const filename = `OxideTerm_${release.version}_${suffix}`;
+        return release.assets.has(filename)
+          ? [{ label, url: `${releasesUrl}/download/${release.tag}/${filename}` }]
+          : [];
+      }),
     }))
     .filter((group) => group.items.length > 0);
   return { ...platform, archGroups: groups };
 });
 
-const hasDirectAssets = resolved.some((p) => p.archGroups.length > 0);
+if (resolved.some((platform) => platform.archGroups.length === 0)) {
+  throw new Error("Incomplete platform downloads for " + release.tag);
+}
 ---
 
 <section id="download" data-ox-page="download" class="ox-band ox-band--tint">
@@ -158,7 +158,13 @@ const hasDirectAssets = resolved.some((p) => p.archGroups.length > 0);
         <h2>{d.title}</h2>
         <div class="ox-download-sub">
           <span>{d.subtitle}</span>
-          {release && <span class="ox-version-pill">{release.tag}</span>}
+          <a
+            href={`${changelogPath(lang)}#${release.tag}`}
+            class="ox-version-pill ox-version-pill--link"
+            title={t(lang).nav.changelog}
+          >
+            {release.tag}
+          </a>
         </div>
       </div>
 
@@ -260,7 +266,7 @@ const hasDirectAssets = resolved.some((p) => p.archGroups.length > 0);
             OxideTerm Mobile (iOS &amp; Android) →
           </a>
           <a
-            href={release && hasDirectAssets ? `${releasesUrl}/tag/${release.tag}` : `${releasesUrl}/latest`}
+            href={`${releasesUrl}/tag/${release.tag}`}
             class="ox-text-link"
           >
             {d.all_releases} →
