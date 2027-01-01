@@ -169,7 +169,7 @@
     "links": "リンク",
     "legal": "法的情報",
     "license_link": "GPL-3.0 ライセンス →",
-    "built_with": "Astro 製 · Cloudflare で配信"
+    "built_with": "Next.js 製 · Cloudflare で配信"
   },
   "nav": {
     "proof": "実測値",

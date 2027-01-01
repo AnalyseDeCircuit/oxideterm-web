@@ -9,11 +9,14 @@ export default function ZhDocsLayout({ children }: { children: ReactNode }) {
       tree={zhSource.getPageTree()}
       nav={{
         title: (
-          <span className="inline-flex items-center gap-2 font-semibold">
+          <span className="inline-flex items-center gap-2 font-[family-name:var(--ox-font-serif)] text-[1.08rem] font-bold tracking-[-0.015em]">
             <span className="text-[var(--primary)]">
               <OxideMark width={16} height={20} />
             </span>
-            <span>OxideTerm 文档</span>
+            <span>OxideTerm</span>
+            <span className="font-[family-name:var(--ox-font-sans)] text-[0.75rem] font-medium text-[var(--muted-foreground)]">
+              文档
+            </span>
           </span>
         ),
         url: "/zh-hans/",

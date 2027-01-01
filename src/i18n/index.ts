@@ -9,6 +9,11 @@ import es from "./es.json";
 import it from "./it.json";
 import ptBr from "./pt-br.json";
 import vi from "./vi.json";
+import ru from "./ru.json";
+import uk from "./uk.json";
+import pl from "./pl.json";
+import tr from "./tr.json";
+import id from "./id.json";
 
 export type LangKey =
   | "en"
@@ -21,7 +26,12 @@ export type LangKey =
   | "es"
   | "it"
   | "pt-br"
-  | "vi";
+  | "vi"
+  | "ru"
+  | "uk"
+  | "pl"
+  | "tr"
+  | "id";
 
 export const translations: Record<LangKey, typeof en> = {
   en,
@@ -35,6 +45,11 @@ export const translations: Record<LangKey, typeof en> = {
   it,
   "pt-br": ptBr,
   vi,
+  ru,
+  uk,
+  pl,
+  tr,
+  id,
 };
 
 export const languages: { key: LangKey; label: string }[] = [
@@ -49,6 +64,11 @@ export const languages: { key: LangKey; label: string }[] = [
   { key: "it", label: "Italiano" },
   { key: "pt-br", label: "Português" },
   { key: "vi", label: "Tiếng Việt" },
+  { key: "ru", label: "Русский" },
+  { key: "uk", label: "Українська" },
+  { key: "pl", label: "Polski" },
+  { key: "tr", label: "Türkçe" },
+  { key: "id", label: "Bahasa Indonesia" },
 ];
 
 export function t(lang: LangKey) {

@@ -13,6 +13,7 @@ import {
   t,
 } from "@/i18n";
 import { OxideMark } from "./OxideMark";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface SiteHeaderProps {
   lang: LangKey;
@@ -210,26 +211,31 @@ export function SiteHeader({ lang, stars, pageRoute }: SiteHeaderProps) {
             )}
           </div>
 
+          <ThemeToggle />
+
           <a href={`${homeBase}#download`} className="ox-nav__cta">
             {i.hero.cta_download}
           </a>
         </div>
 
-        <button
-          ref={mobileBtnRef}
-          type="button"
-          className="ox-nav__menu-btn"
-          aria-label={i.showcase.menu}
-          aria-controls="mobile-menu"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((prev) => !prev)}
-        >
-          {mobileOpen ? (
-            <X size={18} strokeWidth={1.8} aria-hidden="true" />
-          ) : (
-            <Menu size={18} strokeWidth={1.8} aria-hidden="true" />
-          )}
-        </button>
+        <div className="ox-nav__mobile-actions">
+          <ThemeToggle className="ox-theme-btn--mobile" />
+          <button
+            ref={mobileBtnRef}
+            type="button"
+            className="ox-nav__menu-btn"
+            aria-label={i.showcase.menu}
+            aria-controls="mobile-menu"
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? (
+              <X size={18} strokeWidth={1.8} aria-hidden="true" />
+            ) : (
+              <Menu size={18} strokeWidth={1.8} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
 
       <div className="ox-scroll-bar" aria-hidden="true">

@@ -169,7 +169,7 @@
     "links": "Liên kết",
     "legal": "Pháp lý",
     "license_link": "Giấy phép GPL-3.0 →",
-    "built_with": "Xây dựng với Astro · Triển khai trên Cloudflare"
+    "built_with": "Xây dựng với Next.js · Triển khai trên Cloudflare"
   },
   "nav": {
     "proof": "Đo lường",

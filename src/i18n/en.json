@@ -169,7 +169,7 @@
     "links": "Links",
     "legal": "Legal",
     "license_link": "GPL-3.0 License →",
-    "built_with": "Built with Astro · Deployed on Cloudflare"
+    "built_with": "Built with Next.js · Deployed on Cloudflare"
   },
   "nav": {
     "proof": "Benchmarks",

@@ -169,7 +169,7 @@
     "links": "링크",
     "legal": "법적 정보",
     "license_link": "GPL-3.0 라이선스 →",
-    "built_with": "Astro로 빌드 · Cloudflare에 배포"
+    "built_with": "Next.js로 빌드 · Cloudflare에 배포"
   },
   "nav": {
     "proof": "벤치마크",

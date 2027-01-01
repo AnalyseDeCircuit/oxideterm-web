@@ -15,6 +15,11 @@ const DYNAMIC_LANGS: LangKey[] = [
   "it",
   "pt-br",
   "vi",
+  "ru",
+  "uk",
+  "pl",
+  "tr",
+  "id",
 ];
 
 export function generateStaticParams() {

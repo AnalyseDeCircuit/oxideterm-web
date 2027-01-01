@@ -74,7 +74,10 @@ export async function LandingView({ lang }: { lang: LangKey }) {
       title: s.feat_05_title,
       desc: w.ai_caption,
       points: w.ai_points,
-      src: "/images/screenshots/ai.gif",
+      src: "/images/screenshots/ai-poster.jpg",
+      videoWebm: "/images/screenshots/ai.webm",
+      videoMp4: "/images/screenshots/ai.mp4",
+      poster: "/images/screenshots/ai-poster.jpg",
     },
   ];
 
@@ -227,6 +230,7 @@ export async function LandingView({ lang }: { lang: LangKey }) {
       />
 
       <ShowcaseSection
+        lang={lang}
         features={features}
         importTitle={s.import_title}
         importShort={s.import_short}

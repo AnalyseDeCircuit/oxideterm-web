@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import { useTheme } from "fumadocs-ui/provider/base";
 
 export function Mermaid({ chart }: { chart: string }) {
   const id = useId().replace(/:/g, "");
+  const { resolvedTheme } = useTheme();
   const [svg, setSvg] = useState<string>("");
 
   useEffect(() => {
@@ -11,13 +13,16 @@ export function Mermaid({ chart }: { chart: string }) {
     async function renderChart() {
       try {
         const mermaid = (await import("mermaid")).default;
-        const isDark = document.documentElement.classList.contains("dark");
+        const isDark =
+          resolvedTheme === "dark" ||
+          (resolvedTheme === undefined && document.documentElement.classList.contains("dark"));
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
           theme: isDark ? "dark" : "neutral",
         });
-        const result = await mermaid.render(`mermaid-${id}`, chart.trim());
+        const suffix = isDark ? "dark" : "light";
+        const result = await mermaid.render(`mermaid-${id}-${suffix}`, chart.trim());
         if (!cancelled) {
           setSvg(result.svg);
         }
@@ -29,7 +34,7 @@ export function Mermaid({ chart }: { chart: string }) {
     return () => {
       cancelled = true;
     };
-  }, [chart, id]);
+  }, [chart, id, resolvedTheme]);
 
   if (!svg) {
     return (

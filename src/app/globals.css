@@ -3,20 +3,39 @@
 @import "fumadocs-ui/css/preset.css";
 @import "../styles/landing.css";
 
+@theme inline {
+  --color-paper: var(--ox-paper);
+  --color-paper-2: var(--ox-paper-2);
+  --color-paper-3: var(--ox-paper-3);
+  --color-rule: var(--ox-rule);
+  --color-rule-hover: var(--ox-rule-hover);
+  --color-ink: var(--ox-ink);
+  --color-ink-2: var(--ox-ink-2);
+  --color-muted-ink: var(--ox-muted);
+  --color-brand: var(--ox-orange);
+  --color-brand-hover: var(--ox-orange-hover);
+  --font-serif: var(--ox-font-serif);
+  --font-sans: var(--ox-font-sans);
+  --font-mono: var(--ox-font-mono);
+}
+
 :root {
-  --background: #ffffff;
+  color-scheme: light;
+
+  /* Unified Warm Editorial Paper palette (shared across marketing & Fumadocs) */
+  --background: #fcfbf8;
   --foreground: #16181c;
-  --card: #fcfbf8;
+  --card: #f2efe8;
   --card-foreground: #16181c;
-  --popover: #ffffff;
+  --popover: #fcfbf8;
   --popover-foreground: #16181c;
   --primary: #e8520e;
   --primary-foreground: #ffffff;
-  --secondary: #f2efe8;
+  --secondary: #ece8df;
   --secondary-foreground: #16181c;
   --muted: #f2efe8;
-  --muted-foreground: #70747e;
-  --accent: #f2efe8;
+  --muted-foreground: #666a73;
+  --accent: #e8e4da;
   --accent-foreground: #16181c;
   --destructive: #dc2626;
   --destructive-foreground: #ffffff;
@@ -25,37 +44,98 @@
   --ring: #e8520e;
   --radius: 0.5rem;
 
-  /* Align Fumadocs primary signal with OxideTerm orange */
-  --color-fd-primary: #d94e28;
+  /* Align Fumadocs light surfaces & accents with OxideTerm warm paper */
+  --color-fd-background: #fcfbf8;
+  --color-fd-foreground: #16181c;
+  --color-fd-muted: #f2efe8;
+  --color-fd-muted-foreground: #666a73;
+  --color-fd-popover: #fcfbf8;
+  --color-fd-popover-foreground: #16181c;
+  --color-fd-card: #f2efe8;
+  --color-fd-card-foreground: #16181c;
+  --color-fd-border: #e4e0d7;
+  --color-fd-primary: #e8520e;
   --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #ece8df;
+  --color-fd-secondary-foreground: #16181c;
+  --color-fd-accent: #e8e4da;
+  --color-fd-accent-foreground: #16181c;
+  --color-fd-ring: #e8520e;
+  --color-fd-overlay: rgba(22, 24, 28, 0.24);
 }
 
 .dark {
-  --background: #0b0e14;
-  --foreground: #f1f5f9;
-  --card: #131822;
-  --card-foreground: #f1f5f9;
-  --popover: #131822;
-  --popover-foreground: #f1f5f9;
-  --primary: #f06a43;
+  color-scheme: dark;
+
+  /* Unified Warm Obsidian Charcoal palette (shared across marketing & Fumadocs) */
+  --background: #121110;
+  --foreground: #f3f1ec;
+  --card: #1a1917;
+  --card-foreground: #f3f1ec;
+  --popover: #1e1c1a;
+  --popover-foreground: #f3f1ec;
+  --primary: #f26422;
   --primary-foreground: #ffffff;
-  --secondary: #1b2230;
-  --secondary-foreground: #f1f5f9;
-  --muted: #1b2230;
-  --muted-foreground: #94a3b8;
-  --accent: #1b2230;
-  --accent-foreground: #f1f5f9;
+  --secondary: #24221f;
+  --secondary-foreground: #f3f1ec;
+  --muted: #1a1917;
+  --muted-foreground: #9b958b;
+  --accent: #2c2925;
+  --accent-foreground: #f3f1ec;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.12);
-  --ring: #f06a43;
+  --border: #2c2a26;
+  --input: #34312c;
+  --ring: #f26422;
 
-  --color-fd-primary: #f06a43;
+  /* Align Fumadocs dark surfaces & accents with OxideTerm warm charcoal */
+  --color-fd-background: #121110;
+  --color-fd-foreground: #f3f1ec;
+  --color-fd-muted: #1a1917;
+  --color-fd-muted-foreground: #9b958b;
+  --color-fd-popover: #1e1c1a;
+  --color-fd-popover-foreground: #f3f1ec;
+  --color-fd-card: #1a1917;
+  --color-fd-card-foreground: #f3f1ec;
+  --color-fd-border: #2c2a26;
+  --color-fd-primary: #f26422;
   --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #24221f;
+  --color-fd-secondary-foreground: #f3f1ec;
+  --color-fd-accent: #2c2925;
+  --color-fd-accent-foreground: #f3f1ec;
+  --color-fd-ring: #f26422;
+  --color-fd-overlay: rgba(0, 0, 0, 0.48);
 }
 
-/* Marketing pages lock the editorial warm paper theme even when OS/docs is dark. */
+/* Harmonize Fumadocs sidebar & typography with OxideTerm editorial language */
+#nd-sidebar {
+  background-color: #f6f3ec;
+}
+
+.dark #nd-sidebar {
+  background-color: #161513;
+  --color-fd-muted: #211f1c;
+  --color-fd-secondary: #24221f;
+  --color-fd-muted-foreground: #a59f95;
+}
+
+#nd-docs-layout {
+  font-family: var(--ox-font-sans);
+}
+
+#nd-docs-layout code,
+#nd-docs-layout pre {
+  font-family: var(--ox-font-mono);
+}
+
+#nd-page h1,
+#nd-page h2 {
+  font-family: var(--ox-font-serif);
+  letter-spacing: -0.018em;
+}
+
+/* Marketing pages share the same theme-reactive tokens as Docs */
 .ox-site-root {
   background: var(--ox-paper);
   color: var(--ox-ink);
@@ -68,7 +148,7 @@
 }
 
 .ox-site-root ::selection {
-  background: rgba(232, 82, 14, 0.18);
+  background: var(--ox-selection);
   color: var(--ox-ink);
 }
 

@@ -169,7 +169,7 @@
     "links": "連結",
     "legal": "法律",
     "license_link": "GPL-3.0 授權條款 →",
-    "built_with": "使用 Astro 建構 · 部署於 Cloudflare"
+    "built_with": "使用 Next.js 建構 · 部署於 Cloudflare"
   },
   "nav": {
     "proof": "效能實測",
