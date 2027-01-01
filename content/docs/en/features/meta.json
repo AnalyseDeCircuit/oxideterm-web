@@ -1,0 +1,29 @@
+{
+  "title": "Features",
+  "defaultOpen": true,
+  "pages": [
+    "workspace",
+    "quick-commands",
+    "terminal",
+    "local-terminal",
+    "terminal-search",
+    "sftp",
+    "remote-desktop",
+    "ide",
+    "forwarding",
+    "connections",
+    "connection-monitor",
+    "host-tools",
+    "file-manager",
+    "broadcast",
+    "recording",
+    "event-log",
+    "graphics",
+    "ai",
+    "plugins",
+    "cloud-sync",
+    "themes",
+    "cli",
+    "keyboard-shortcuts"
+  ]
+}

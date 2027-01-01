@@ -14,17 +14,16 @@
 
 ## Tech Stack
 
-- **[Astro](https://astro.build/)** 6.1 — static site generator
-- **[Starlight](https://starlight.astro.build/)** 0.38 — documentation theme
-- **[Tailwind CSS](https://tailwindcss.com/)** 4 — utility-first styling
+- **[Next.js](https://nextjs.org/)** 16 (`output: "export"` static export) — React 19 App Router
+- **[Fumadocs](https://fumadocs.dev/)** — MDX documentation & static full-text search
+- **[Tailwind CSS](https://tailwindcss.com/)** 4 + **[shadcn/ui](https://ui.shadcn.com/)** — styling & UI primitives
 
 ## Development
 
 ```bash
 pnpm install
-pnpm dev          # Start dev server
-pnpm build        # Production build → dist/
-pnpm preview      # Preview production build
+pnpm dev          # Start Next.js dev server
+pnpm build        # Static export build → dist/
 ```
 
 ## Website updates
@@ -53,14 +52,13 @@ rate limits; public raw files never need it.
 ## Structure
 
 ```
+content/docs/         # Documentation pages (MDX, EN + ZH, Fumadocs)
 src/
-├── assets/           # Images & icons
-├── components/       # Landing page sections (Hero, Features, Security, …)
-├── content/docs/     # Documentation pages (Markdown, EN + ZH)
-├── i18n/             # Landing page strings (11 languages)
-├── overrides/        # Starlight component overrides
-├── pages/            # index.astro (landing page)
-└── styles/           # Global CSS + design tokens
+├── app/              # Next.js App Router pages, docs layouts, static routes
+├── components/       # React UI (ui/, site/, landing/, plugins/, changelog/, legal/, docs/)
+├── i18n/             # Landing & marketplace strings (11 languages)
+├── lib/              # GitHub releases, Registry V2 plugins, Fumadocs source
+└── styles/           # Editorial landing stylesheet
 ```
 
 ## i18n

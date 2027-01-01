@@ -1,0 +1,15 @@
+{
+  "title": "Documentation",
+  "pages": [
+    "index",
+    "---Getting Started---",
+    "getting-started",
+    "installation",
+    "---Features---",
+    "features",
+    "---Reference---",
+    "plugin-development",
+    "security",
+    "faq"
+  ]
+}

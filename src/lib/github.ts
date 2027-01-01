@@ -7,10 +7,7 @@ const API_ENDPOINTS = new Set([
 ]);
 
 function getGitHubToken(): string | undefined {
-  const token =
-    process.env.GITHUB_TOKEN ||
-    process.env.GH_TOKEN ||
-    (import.meta.env?.GITHUB_TOKEN as string | undefined);
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
   const trimmed = token?.trim();
   return trimmed ? trimmed : undefined;
 }

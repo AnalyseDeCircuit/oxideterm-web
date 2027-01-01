@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "../styles/landing.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #16181c;
+  --card: #fcfbf8;
+  --card-foreground: #16181c;
+  --popover: #ffffff;
+  --popover-foreground: #16181c;
+  --primary: #e8520e;
+  --primary-foreground: #ffffff;
+  --secondary: #f2efe8;
+  --secondary-foreground: #16181c;
+  --muted: #f2efe8;
+  --muted-foreground: #70747e;
+  --accent: #f2efe8;
+  --accent-foreground: #16181c;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e4e0d7;
+  --input: #e4e0d7;
+  --ring: #e8520e;
+  --radius: 0.5rem;
+
+  /* Align Fumadocs primary signal with OxideTerm orange */
+  --color-fd-primary: #d94e28;
+  --color-fd-primary-foreground: #ffffff;
+}
+
+.dark {
+  --background: #0b0e14;
+  --foreground: #f1f5f9;
+  --card: #131822;
+  --card-foreground: #f1f5f9;
+  --popover: #131822;
+  --popover-foreground: #f1f5f9;
+  --primary: #f06a43;
+  --primary-foreground: #ffffff;
+  --secondary: #1b2230;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1b2230;
+  --muted-foreground: #94a3b8;
+  --accent: #1b2230;
+  --accent-foreground: #f1f5f9;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #f06a43;
+
+  --color-fd-primary: #f06a43;
+  --color-fd-primary-foreground: #ffffff;
+}
+
+/* Marketing pages lock the editorial warm paper theme even when OS/docs is dark. */
+.ox-site-root {
+  background: var(--ox-paper);
+  color: var(--ox-ink);
+  font-family: var(--ox-font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.ox-site-root ::selection {
+  background: rgba(232, 82, 14, 0.18);
+  color: var(--ox-ink);
+}
+
+.ox-site-root h1,
+.ox-site-root h2 {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--ox-font-serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ox-ink);
+  text-wrap: balance;
+}
+
+.ox-site-root h3 {
+  margin: 0;
+  min-width: 0;
+  font-family: var(--ox-font-serif);
+  font-weight: 700;
+}
